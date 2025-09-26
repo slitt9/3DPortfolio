@@ -5,6 +5,7 @@ import tesla from './tesla.png';
 import caloriemate from './caloriemate.png'; 
 import snowballskirmish from './snowballskirmish.png';
 import sikhyapunjab from './sikhyapunjab.png';
+import gol from './gol.png';
 
 export {
     meta,
@@ -13,5 +14,6 @@ export {
     tesla,
     caloriemate, 
     snowballskirmish, 
-    sikhyapunjab
+    sikhyapunjab,
+    gol
 };

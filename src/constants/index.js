@@ -1,4 +1,4 @@
-import { meta, shopify, starbucks, tesla, caloriemate, snowballskirmish, sikhyapunjab} from "../assets/images";
+import { meta, shopify, starbucks, tesla, caloriemate, snowballskirmish, sikhyapunjab, gol} from "../assets/images";
 import {
     car,
     contact,
@@ -208,5 +208,14 @@ export const projects = [
         description: 'An interactive educational web app designed to teach the Punjabi language and culture through speaking, reading, and listening lessons, games, and historical content. Built with React, Vite, and styled-components.',
         link: 'https://github.com/randeepsidhu1/SikhyaPunjab',
         liveLink: 'https://sikhyapunjab.vercel.app',
+    },
+
+    {
+        iconUrl: gol,
+        theme: 'btn-back-green',
+        name: 'Game of Liars',
+        description: 'A fast-paced social deduction card game playable in the browser.',
+        link: 'https://github.com/Vanier-Solutions/GameOfLiars',
+        liveLink: 'https://gameofliars.com',
     },
 ];
