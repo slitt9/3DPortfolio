@@ -6,6 +6,7 @@ import caloriemate from './caloriemate.png';
 import snowballskirmish from './snowballskirmish.png';
 import sikhyapunjab from './sikhyapunjab.png';
 import gol from './gol.png';
+import goodcode from './goodcode.png';
 
 export {
     meta,
@@ -15,5 +16,6 @@ export {
     caloriemate, 
     snowballskirmish, 
     sikhyapunjab,
-    gol
+    gol,
+    goodcode
 };

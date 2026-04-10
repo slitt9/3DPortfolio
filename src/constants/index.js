@@ -1,4 +1,4 @@
-import { meta, shopify, starbucks, tesla, caloriemate, snowballskirmish, sikhyapunjab, gol} from "../assets/images";
+import { meta, shopify, starbucks, tesla, caloriemate, snowballskirmish, sikhyapunjab, gol, goodcode } from "../assets/images";
 import {
     car,
     contact,
@@ -186,6 +186,14 @@ export const socialLinks = [
 
 
 export const projects = [
+    {
+        iconUrl: goodcode,
+        theme: 'btn-back-orange',
+        name: 'GoodCode',
+        description:
+            'A GitHub App that reviews pull requests with Ruff, Black, and Gemini to surface security risks, style issues, and technical debt before code is merged.',
+        link: 'https://github.com/apps/goodcodeapp',
+    },
     {
         iconUrl: caloriemate,
         theme: 'btn-back-red',
