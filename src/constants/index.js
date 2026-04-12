@@ -199,15 +199,16 @@ export const projects = [
         theme: 'btn-back-pink',
         name: 'InvestorRadar',
         description:
-            'A web app for founders to discover investors, filter by stage and sector, and keep fundraising outreach organized in one place.',
+            'A web app for stock market analysis—explore data, spot trends, and make sense of the market in one place.',
         link: 'https://github.com/slitt9/investorradar',
     },
     {
-        iconUrl: caloriemate,
-        theme: 'btn-back-red',
-        name: 'CalorieMate Calorie Tracker',
-        description: 'A sleek and user-friendly calorie tracker designed to help users log and monitor their daily food intake. The app calculates consumed and remaining calories based on user-defined goals to support a healthy lifestyle.',
-        link: 'https://github.com/slitt9/CalorieMate',
+        iconUrl: gol,
+        theme: 'btn-back-green',
+        name: 'Game of Liars',
+        description: 'A fast-paced social deduction card game playable in the browser.',
+        link: 'https://github.com/Vanier-Solutions/GameOfLiars',
+        liveLink: 'https://gameofliars.com',
     },
     {
         iconUrl: snowballskirmish,
@@ -227,11 +228,10 @@ export const projects = [
     },
 
     {
-        iconUrl: gol,
-        theme: 'btn-back-green',
-        name: 'Game of Liars',
-        description: 'A fast-paced social deduction card game playable in the browser.',
-        link: 'https://github.com/Vanier-Solutions/GameOfLiars',
-        liveLink: 'https://gameofliars.com',
+        iconUrl: caloriemate,
+        theme: 'btn-back-red',
+        name: 'CalorieMate Calorie Tracker',
+        description: 'A sleek and user-friendly calorie tracker designed to help users log and monitor their daily food intake. The app calculates consumed and remaining calories based on user-defined goals to support a healthy lifestyle.',
+        link: 'https://github.com/slitt9/CalorieMate',
     },
 ];
