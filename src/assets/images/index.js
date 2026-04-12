@@ -7,6 +7,7 @@ import snowballskirmish from './snowballskirmish.png';
 import sikhyapunjab from './sikhyapunjab.png';
 import gol from './gol.png';
 import goodcode from './goodcode.png';
+import investorradar from './investorradar.png';
 
 export {
     meta,
@@ -17,5 +18,6 @@ export {
     snowballskirmish, 
     sikhyapunjab,
     gol,
-    goodcode
+    goodcode,
+    investorradar
 };

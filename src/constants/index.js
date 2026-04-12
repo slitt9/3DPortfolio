@@ -1,4 +1,4 @@
-import { meta, shopify, starbucks, tesla, caloriemate, snowballskirmish, sikhyapunjab, gol, goodcode } from "../assets/images";
+import { meta, shopify, starbucks, tesla, caloriemate, snowballskirmish, sikhyapunjab, gol, goodcode, investorradar } from "../assets/images";
 import {
     car,
     contact,
@@ -193,6 +193,14 @@ export const projects = [
         description:
             'A GitHub App that reviews pull requests with Ruff, Black, and Gemini to surface security risks, style issues, and technical debt before code is merged.',
         link: 'https://github.com/apps/goodcodeapp',
+    },
+    {
+        iconUrl: investorradar,
+        theme: 'btn-back-pink',
+        name: 'InvestorRadar',
+        description:
+            'A web app for founders to discover investors, filter by stage and sector, and keep fundraising outreach organized in one place.',
+        link: 'https://github.com/slitt9/investorradar',
     },
     {
         iconUrl: caloriemate,
