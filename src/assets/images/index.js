@@ -8,6 +8,7 @@ import sikhyapunjab from './sikhyapunjab.png';
 import gol from './gol.png';
 import goodcode from './goodcode.png';
 import investorradar from './investorradar.png';
+import smart from './smart.png';
 
 export {
     meta,
@@ -19,5 +20,6 @@ export {
     sikhyapunjab,
     gol,
     goodcode,
-    investorradar
+    investorradar,
+    smart
 };

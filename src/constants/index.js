@@ -1,4 +1,4 @@
-import { meta, shopify, starbucks, tesla, caloriemate, snowballskirmish, sikhyapunjab, gol, goodcode, investorradar } from "../assets/images";
+import { meta, shopify, starbucks, tesla, caloriemate, snowballskirmish, sikhyapunjab, gol, goodcode, investorradar, smart } from "../assets/images";
 import {
     car,
     contact,
@@ -233,5 +233,13 @@ export const projects = [
         name: 'CalorieMate Calorie Tracker',
         description: 'A sleek and user-friendly calorie tracker designed to help users log and monitor their daily food intake. The app calculates consumed and remaining calories based on user-defined goals to support a healthy lifestyle.',
         link: 'https://github.com/slitt9/CalorieMate',
+    },
+    {
+        iconUrl: smart,
+        theme: 'btn-back-black',
+        name: 'Smart Parking Management System',
+        description:
+            'A database-driven parking system on Oracle: manage passes, vehicles, spots, and violations, with a GUI to run and explore SQL queries and analytics.',
+        link: 'https://github.com/slitt9/Smart-Parking-Management-System',
     },
 ];
