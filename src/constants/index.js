@@ -187,6 +187,11 @@ export const socialLinks = [
 
 export const projects = [
     {
+        name: 'Souvenote',
+        description: 'Developed a mobile-friendly digital greeting card platform through RiipenUp, with card creation and delivery, RESTful APIs, and secure authentication using AWS Cognito and OAuth. Structured PostgreSQL schemas, migrations, and service layers to support the application.',
+        technologies: ['Next.js', 'Tailwind CSS', 'Zustand', 'NestJS', 'PostgreSQL', 'AWS Cognito'],
+    },
+    {
         iconUrl: goodcode,
         theme: 'btn-back-orange',
         name: 'GoodCode',
@@ -206,9 +211,9 @@ export const projects = [
         iconUrl: gol,
         theme: 'btn-back-green',
         name: 'Game of Liars',
-        description: 'A fast-paced social deduction card game playable in the browser.',
+        description: 'Built a real-time multiplayer trivia game with lobbies, JWT authentication, and AI-generated questions and answer validation using Google Gemini. Reached 125+ unique visitors and 150+ games played in the first month, with timeouts and fallbacks to keep sessions responsive.',
+        technologies: ['Node.js', 'Express', 'Socket.IO', 'MongoDB', 'Gemini API', 'Vercel', 'Render'],
         link: 'https://github.com/Vanier-Solutions/GameOfLiars',
-        liveLink: 'https://gameofliars.com',
     },
     {
         iconUrl: snowballskirmish,
@@ -239,7 +244,8 @@ export const projects = [
         theme: 'btn-back-black',
         name: 'Smart Parking Management System',
         description:
-            'A database-driven parking system on Oracle: manage passes, vehicles, spots, and violations, with a GUI to run and explore SQL queries and analytics.',
+            'Built a full-stack system for managing employees, users, vehicles, parkades, and tickets. Designed a normalized Oracle database with 16+ tables, foreign keys, and constraints, plus advanced SQL queries for analytics and reporting.',
+        technologies: ['React', 'Node.js', 'Express', 'Oracle', 'SQL'],
         link: 'https://github.com/slitt9/Smart-Parking-Management-System',
     },
 ];
