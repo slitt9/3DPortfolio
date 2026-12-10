@@ -5,7 +5,7 @@ export default async function handler(req, res) {
     const { name, email, message } = req.body;
 
     try {
-      const response = await emailjs.send(
+      await emailjs.send(
         process.env.EMAILJS_SERVICE_ID, 
         process.env.EMAILJS_TEMPLATE_ID,
         {

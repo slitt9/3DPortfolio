@@ -1,141 +1,111 @@
- import React, { Suspense, useState, useEffect, useRef} from 'react';
-import { Canvas } from '@react-three/fiber';
-import Loader from '../components/Loader';
-import Island from '../models/Island';
-import Sky from '../models/Sky';
-import Bird from '../models/Bird';
-import Plane from '../models/Plane';
-import HomeInfo from '../components/HomeInfo';
-
-import sakura from '../assets/sakura.mp3'
-import { soundoff, soundon } from '../assets/icons';
-
-const Home = () => {
-    const audioRef = useRef(new Audio(sakura));
-    audioRef.current.volute = 0.4;
-    audioRef.current.loop = true;
-    const [currentStage, setCurrentStage] = useState(1);
-  const [isRotating, setIsRotating] = useState(false);
-  const [isPlayingMusic, setIsPlayingMusic] = useState(false);
-
-    useEffect(() => {
-        if(isPlayingMusic) {
-            audioRef.current.play();
-        }
-
-        return() => {
-            audioRef.current.pause();
-        }
-
-    }, [isPlayingMusic])
-
-  const [islandConfig, setIslandConfig] = useState({
-    scale: [1, 1, 1],
-    position: [0, -6.5, -43],
-    rotation: [0.1, 4.7, 0],
-  });
-  const [planeConfig, setPlaneConfig] = useState({
-    scale: [3, 3, 3],
-    position: [0, -4, -4],
-    rotation: [0, 20, 0],
-  });
-
-  const adjustIslandForScreenSize = () => {
-    let screenScale, screenPosition, screenRotation;
-
-    if (window.innerWidth < 768) {
-      screenScale = [0.7, 0.7, 0.7];
-      screenPosition = [0, -6.5, -43];
-      screenRotation = [0.1, 4.7, 0];
-    } else {
-      screenScale = [0.9, 0.9, 0.9];
-      screenPosition = [0, -6.5, -43];
-      screenRotation = [0.1, 4.7, 0];
-    }
-
-    setIslandConfig({
-      scale: screenScale,
-      position: screenPosition,
-      rotation: screenRotation,
-    });
-  };
-
-  const adjustPlaneForScreenSize = () => {
-    let screenScale, screenPosition, screenRotation;
-
-    if (window.innerWidth < 768) {
-      screenScale = [2.5, 2.5, 2.5]; 
-      screenPosition = [0, -3, 2];
-      screenRotation = [0, 1, 0];
-    } else {
-      screenScale = [4, 4, 4]; 
-      screenPosition = [0, -4, -4];
-      screenRotation = [0, 1, 0];
-    }
-
-    setPlaneConfig({
-      scale: screenScale,
-      position: screenPosition,
-      rotation: screenRotation,
-    });
-  };
-
-  useEffect(() => {
-    adjustIslandForScreenSize();
-    adjustPlaneForScreenSize();
-    window.addEventListener('resize', adjustIslandForScreenSize);
-    window.addEventListener('resize', adjustPlaneForScreenSize);
-
-    return () => {
-      window.removeEventListener('resize', adjustIslandForScreenSize);
-      window.removeEventListener('resize', adjustPlaneForScreenSize);
-    };
-  }, []);
-
+import { Link } from "react-router-dom";
+import Sculpture from "../components/Sculpture";
+import Arrow from "../components/Arrow";
+import ProjectImage from "../components/ProjectImage";
+import { projects } from "../data/projects";
+export default function Home() {
+  const featured = [projects[0], projects[2]];
   return (
-    <section className="w-full h-screen relative">
-        <div className = "absolute top-28 left-0 right-0 z-10 flex items-center justify-center">
-            {currentStage && <HomeInfo currentStage={currentStage} />}
+    <div className="container">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="hero-copy">
+          <h1 id="home-title">Sahil Litt.</h1>
+          <p className="hero-role">Software developer · Vancouver, BC</p>
+          <p className="hero-statement">
+            Thoughtful interfaces.
+            <br />
+            Reliable systems.
+            <br />
+            <span>Software that connects them.</span>
+          </p>
+          <p className="hero-description">
+            I build across the stack, from real-time multiplayer games to tools
+            that make everyday work easier. Studying Cognitive Systems at UBC.
+          </p>
+          <div className="hero-actions">
+            <Link className="button" to="/projects">
+              View selected work <Arrow />
+            </Link>
+            <a
+              className="text-link"
+              href="/sahil-litt-resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read my résumé <Arrow />
+            </a>
+          </div>
         </div>
-      <Canvas
-        className={`w-full h-screen bg-transparent ${
-          isRotating ? 'cursor-grabbing' : 'cursor-grab'
-        }`}
-        camera={{ position: [0, 0, 20], fov: 45, near: 0.1, far: 1000 }}
+        <Sculpture />
+      </section>
+      <section className="selected-work" aria-labelledby="selected-heading">
+        <div className="section-heading">
+          <h2 id="selected-heading">Selected work</h2>
+          <Link className="text-link" to="/projects">
+            All projects <Arrow />
+          </Link>
+        </div>
+        <div className="featured-grid">
+          {featured.map((project) => (
+            <article key={project.id}>
+              <Link
+                className="project-preview-link"
+                to={`/projects#${project.id}`}
+                aria-label={`Explore ${project.name}`}
+              >
+                <ProjectImage
+                  src={project.image}
+                  name={project.name}
+                  tone={project.id === "game-of-liars" ? "blue" : "sage"}
+                />
+              </Link>
+              <div className="project-title-row">
+                <h3>
+                  <Link to={`/projects#${project.id}`}>{project.name}</Link>
+                </h3>
+                <Arrow />
+              </div>
+              <p>{project.summary}</p>
+              <p className="project-meta">
+                {project.technologies.slice(0, 4).join(" / ")}
+              </p>
+            </article>
+          ))}
+        </div>
+        <Link className="project-note" to="/projects#souvenote">
+          <span>
+            Also built <strong>Souvenote</strong> — a digital greeting card
+            platform through RiipenUp.
+          </span>
+          <Arrow />
+        </Link>
+      </section>
+      <section
+        className="experience-preview"
+        aria-labelledby="experience-heading"
       >
-        <Suspense fallback={<Loader />}>
-          <directionalLight intensity={1} position={[10, 10, 10]} />
-          <ambientLight intensity={0.4} />
-          <pointLight position={[0, 10, 10]} />
-          <hemisphereLight intensity={0.4} />
-          <Bird />
-          <Sky isRotating={isRotating}/>
-          <Island
-            position={islandConfig.position}
-            scale={islandConfig.scale}
-            rotation={islandConfig.rotation}
-            isRotating={isRotating}
-            setIsRotating={setIsRotating}
-            setCurrentStage={setCurrentStage}
-          />
-          <Plane
-            isRotating={isRotating}
-            position={planeConfig.position}
-            scale={planeConfig.scale}
-            rotation={planeConfig.rotation}
-          />
-        </Suspense>
-      </Canvas>
-      <div className="absolute bottom-2 left-2">
-        <img
-        src={!isPlayingMusic ? soundoff : soundon}
-        alt="sound"
-        className="w-10 h-10 cursor-pointer object-contain"
-        onClick={() => setIsPlayingMusic(!isPlayingMusic)}
-        />
-      </div>
-    </section>
+        <div>
+          <h2 id="experience-heading">
+            Building beyond
+            <br />
+            the classroom.
+          </h2>
+          <Link className="text-link" to="/about">
+            More about me <Arrow />
+          </Link>
+        </div>
+        <div>
+          <p className="experience-date">May — August 2026</p>
+          <h3>Software Developer</h3>
+          <p className="organization">Vancouver Community Network</p>
+          <p>
+            Built a reproducible Docker development environment for CiviCRM,
+            automated setup with Python, and extended the platform with custom
+            PHP extensions and a token-based theming system.
+          </p>
+          <p className="project-meta">Docker / Python / PHP / CiviCRM</p>
+        </div>
+      </section>
+    </div>
   );
-};
-
-export default Home;
+}

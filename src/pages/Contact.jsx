@@ -1,161 +1,168 @@
-import React, { useState, Suspense, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
-import emailjs from '@emailjs/browser';
-import Fox from '../models/Fox';
-import Alert from '../components/Alert';
-
-
-const Contact = () => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [isLoading, setIsLoading] = useState(false);
-  const [currentAnimation, setCurrentAnimation] = useState('idle');
-  const [alert, setAlert] = useState({ show: false, text: '', type: 'success' });
-
-  useEffect(() => {
-    emailjs.init(import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY);
-  }, []);
-
-  const showAlert = (options) => {
-    setAlert({ ...alert, ...options });
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
+import Arrow from "../components/Arrow";
+const email = "sahillitt@hotmail.com";
+const emptyForm = { name: "", email: "", message: "" };
+export default function Contact() {
+  const [form, setForm] = useState(emptyForm);
+  const [state, setState] = useState("idle");
+  const [copyState, setCopyState] = useState("");
+  const configured = Boolean(
+    import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY &&
+    import.meta.env.VITE_APP_EMAILJS_SERVICE_ID &&
+    import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+  );
+  const update = (event) => {
+    setForm({ ...form, [event.target.name]: event.target.value });
+    if (state !== "sending") setState("idle");
   };
-  
-  const hideAlert = () => {
-    setAlert({ ...alert, show: false });
-  };
-  
-
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    setCurrentAnimation('walk');
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setCurrentAnimation('hit');
-
-    await new Promise((res) => setTimeout(res, 1500));
-
+  async function submit(event) {
+    event.preventDefault();
+    if (state === "sending") return;
+    setState("sending");
     try {
-      const response = await emailjs.send(
+      await emailjs.send(
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         {
-          from_name: form.name,
-          from_email: form.email,
-          message: form.message,
-          to_name: 'Sahil',
-          to_email: 'sahillitt@gmail.com',
-        }
+          from_name: form.name.trim(),
+          from_email: form.email.trim(),
+          reply_to: form.email.trim(),
+          message: form.message.trim(),
+          to_name: "Sahil",
+          to_email: email,
+        },
+        { publicKey: import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY },
       );
-      
-
-      showAlert({
-        show: true,
-        text: 'Message sent successfully!',
-        type: 'success',
-      });
-      
-      setForm({ name: '', email: '', message: '' });
-    } catch (error) {
-      console.error('EmailJS Error:', error);
-      showAlert({
-        show: true,
-        text: 'Failed to send message. Please try again.',
-        type: 'error',
-      });
-    } finally {
-      setIsLoading(false);
-      setCurrentAnimation('idle');
-      setTimeout(hideAlert, 3000);
+      setForm(emptyForm);
+      setState("success");
+    } catch {
+      setState("error");
     }
-  };
-
+  }
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyState("Email address copied.");
+    } catch {
+      setCopyState(
+        "Could not copy. Select the email address above or open it in your email app.",
+      );
+    }
+  }
   return (
-    <section className="relative flex lg:flex-row flex-col max-container h-[100vh]">
-      <div className="flex-1 min-w-[50%] flex flex-col">
-        <h1 className="head-text">Get in Touch</h1>
-
-        <Alert show={alert.show} text={alert.text} type={alert.type} />
-
-
-        <form className="w-full flex flex-col gap-7 mt-14" onSubmit={handleSubmit}>
-          <label className="text-black-500 font-semibold">
-            Name
-            <input
-              type="text"
-              name="name"
-              className="input"
-              placeholder="John Smith"
-              required
-              value={form.name}
-              onChange={handleChange}
-              onFocus={() => setCurrentAnimation('walk')}
-              onBlur={() => setCurrentAnimation('idle')}
-            />
-          </label>
-          <label className="text-black-500 font-semibold">
-            Email
-            <input
-              type="email"
-              name="email"
-              className="input"
-              placeholder="johnsmith@gmail.com"
-              required
-              value={form.email}
-              onChange={handleChange}
-              onFocus={() => setCurrentAnimation('walk')}
-              onBlur={() => setCurrentAnimation('idle')}
-            />
-          </label>
-          <label className="text-black-500 font-semibold">
-            Your Message
-            <textarea
-              name="message"
-              rows={4}
-              className="textarea"
-              placeholder="Let me know how I can help you!"
-              required
-              value={form.message}
-              onChange={handleChange}
-              onFocus={() => setCurrentAnimation('walk')}
-              onBlur={() => setCurrentAnimation('idle')}
-            />
-          </label>
-          <button
-            type="submit"
-            className="btn disabled:opacity-50 disabled:cursor-not-allowed"
-            disabled={isLoading}
-          >
-            {isLoading ? 'Sending...' : 'Send Message'}
+    <div className="page container">
+      <header className="page-heading">
+        <h1>Let’s get in touch.</h1>
+        <p className="page-intro">
+          Have a role, a project, or a question in mind? I’d be happy to hear
+          from you.
+        </p>
+      </header>
+      <div className="contact-layout">
+        <section className="contact-details" aria-label="Contact details">
+          <h2>Email me directly</h2>
+          <a className="contact-email" href={`mailto:${email}`}>
+            {email} <Arrow />
+          </a>
+          <button className="copy-button" onClick={copyEmail}>
+            Copy email address
           </button>
-        </form>
-      </div>
-
-      <div className="lg:w-1/2 w-full lg:h-auto md:h-[550px] h-[350px]">
-        <Canvas
-          camera={{
-            position: [0, 0, 5],
-            fov: 75,
-            near: 0.1,
-            far: 1000,
-          }}
-        >
-          <ambientLight intensity={0.5} />
-          <directionalLight intensity={2.5} position={[0, 0, 1]} />
-          <Suspense fallback={<Html><div>Loading...</div></Html>}>
-            <Fox
-              currentAnimation={currentAnimation}
-              position={[0.5, 0.35, 0]}
-              rotation={[12.6, -0.6, 0]}
-              scale={[0.5, 0.5, 0.5]}
+          {copyState && (
+            <p role="status" className="form-note">
+              {copyState}
+            </p>
+          )}
+          <div className="contact-social">
+            <a
+              className="text-link"
+              href="https://github.com/slitt9"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub <Arrow />
+            </a>
+            <a
+              className="text-link"
+              href="https://www.linkedin.com/in/sahil-litt"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn <Arrow />
+            </a>
+          </div>
+          <p className="muted">Based in Vancouver, British Columbia.</p>
+        </section>
+        {configured ? (
+          <form className="contact-form" onSubmit={submit}>
+            <h2>Or leave a message</h2>
+            <label htmlFor="contact-name">Your name</label>
+            <input
+              id="contact-name"
+              name="name"
+              autoComplete="name"
+              required
+              maxLength={100}
+              value={form.name}
+              onChange={update}
+              disabled={state === "sending"}
             />
-          </Suspense>
-        </Canvas>
+            <label htmlFor="contact-email">Email address</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength={254}
+              value={form.email}
+              onChange={update}
+              disabled={state === "sending"}
+            />
+            <label htmlFor="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={6}
+              required
+              maxLength={5000}
+              value={form.message}
+              onChange={update}
+              disabled={state === "sending"}
+            />
+            <button
+              className="button"
+              type="submit"
+              disabled={state === "sending"}
+            >
+              {state === "sending" ? "Sending…" : "Send message"}
+              <Arrow />
+            </button>
+            {state === "success" && (
+              <p className="form-success" role="status">
+                Message sent. Thanks for getting in touch!
+              </p>
+            )}
+            {state === "error" && (
+              <p className="form-error" role="alert">
+                Your message could not be sent. Your draft is still here—try
+                again, or <a href={`mailto:${email}`}>email me directly</a>.
+              </p>
+            )}
+          </form>
+        ) : (
+          <section className="contact-alternative">
+            <h2>A conversation starts here.</h2>
+            <p>
+              Email is the best way to reach me. Send a little context about
+              what you’re working on or the opportunity you have in mind.
+            </p>
+            <a className="button" href={`mailto:${email}`}>
+              Write an email <Arrow />
+            </a>
+          </section>
+        )}
       </div>
-    </section>
+    </div>
   );
-};
-
-export default Contact;
+}

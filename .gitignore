@@ -25,3 +25,6 @@ dist-ssr
 
 # Environment variables
 .env
+test-results/
+playwright-report/
+artifacts/
