@@ -19,6 +19,9 @@ export default function About() {
             I’m interested in how people use software, and in building the
             systems that make those experiences reliable.
           </p>
+          <p>
+            I’m also interested in data analysis and equity markets.
+          </p>
           <a
             className="text-link"
             href="/sahil-litt-resume.pdf"

@@ -37,7 +37,7 @@ Configure `VITE_APP_EMAILJS_PUBLIC_KEY`, `VITE_APP_EMAILJS_SERVICE_ID`, and `VIT
 
 ## 3D and accessibility
 
-The sculpture loads only on the homepage. It is opt-in on small screens, static with reduced motion, pausable, and stops rendering offscreen or in a hidden tab. WebGL failures fall back to a captured still. The content, resume, and navigation work independently of 3D.
+The sculpture loads only on the homepage. It is opt-in on small screens and static with reduced motion. Drag or use arrow keys to rotate; click or press Enter to separate the letters; Escape resets. Rendering stops when interaction settles, with no idle animation or visible caption controls. WebGL failures fall back to a captured still. The content, resume, and navigation work independently of 3D.
 
 ## Deployment
 

@@ -116,42 +116,60 @@ test("footer navigation puts keyboard focus at the new page content", async ({
   await expect(page.locator("main")).toBeFocused();
 });
 
-test("mobile 3D is opt-in and desktop motion can be paused", async ({
+test("monogram is opt-in on mobile, static at rest, and keyboard interactive", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(
-    page.getByRole("button", { name: "Explore in 3D" }),
-  ).toBeVisible();
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await expect(page.getByRole("button", { name: "Pause motion" })).toBeEnabled({
+  await page
+    .getByRole("button", { name: "Activate interactive SL monogram" })
+    .click();
+  const monogram = page.getByRole("button", {
+    name: "Interactive SL monogram",
+  });
+  await expect(monogram).toHaveAttribute("data-ready", "true", {
     timeout: 30000,
   });
-  await page.getByRole("button", { name: "Pause motion" }).click();
-  await expect(
-    page.getByRole("button", { name: "Resume motion" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Resume motion" }).click();
-  await expect(
-    page.getByRole("button", { name: "Pause motion" }),
-  ).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByText("Interconnected, by design.")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Pause motion" })).toHaveCount(
+    0,
+  );
+  await page.waitForTimeout(500);
+  const initial = await page
+    .locator("canvas")
+    .evaluate((canvas) => canvas.toDataURL());
+  await page.waitForTimeout(500);
+  expect(
+    await page.locator("canvas").evaluate((canvas) => canvas.toDataURL()),
+  ).toBe(initial);
+  await monogram.focus();
+  await page.keyboard.press("Enter");
+  await expect(monogram).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(700);
+  expect(
+    await page.locator("canvas").evaluate((canvas) => canvas.toDataURL()),
+  ).not.toBe(initial);
+  await page.keyboard.press("Escape");
+  await expect(monogram).toHaveAttribute("aria-pressed", "false");
 });
-
 test("a lost WebGL context falls back without breaking the page", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Pause motion" })).toBeEnabled({
-    timeout: 30000,
-  });
+  await expect(page.locator(".monogram-stage")).toHaveAttribute(
+    "data-ready",
+    "true",
+    {
+      timeout: 30000,
+    },
+  );
   await page
     .locator("canvas")
     .evaluate((canvas) =>
       canvas.dispatchEvent(new Event("webglcontextlost", { cancelable: true })),
     );
-  await expect(page.getByText("Still study")).toBeVisible();
+  await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.locator(".sculpture-poster")).toBeVisible();
   await page.getByRole("link", { name: "View selected work" }).click();
   await expect(

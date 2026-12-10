@@ -15,8 +15,8 @@ for (const [device, width, height] of [
     await page.goto(`http://127.0.0.1:5175${route}`);
     await page.evaluate(() => document.fonts.ready);
     if (route === "/" && device === "desktop") {
-      await page.getByRole("button", { name: "Pause motion" }).waitFor();
-      await page.getByRole("button", { name: "Pause motion" }).click();
+      await page.locator(".monogram-stage[data-ready=true]").waitFor();
+      await page.waitForTimeout(500);
       await page
         .locator(".home-hero")
         .screenshot({ path: "public/social-preview.png" });

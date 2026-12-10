@@ -1,58 +1,125 @@
-/* React Three Fiber maps these JSX properties to Three.js, not DOM elements. */
 /* eslint-disable react/no-unknown-property */
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { MathUtils } from "three";
+import { MathUtils, PMREMGenerator } from "three";
+import { FontLoader } from "three/addons/loaders/FontLoader.js";
+import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import PropTypes from "prop-types";
+import fontData from "../data/monogram-font.json";
 
-function Knot({ playing }) {
-  const mesh = useRef();
-  const time = useRef(0);
-  useFrame((state, delta) => {
-    if (!playing) return;
-    time.current += Math.min(delta, 0.05);
-    const t = time.current;
-    mesh.current.rotation.x = MathUtils.damp(
-      mesh.current.rotation.x,
-      0.2 + state.pointer.y * 0.12,
-      3,
-      delta,
+function Monogram({ rotation, expanded }) {
+  const group = useRef();
+  const s = useRef();
+  const l = useRef();
+  const { invalidate } = useThree();
+  const progress = useRef(0);
+  const geometries = useMemo(() => {
+    const font = new FontLoader().parse(fontData);
+    return ["S", "L"].map((letter) => {
+      const geometry = new TextGeometry(letter, {
+        font,
+        size: 2.5,
+        depth: 0.55,
+        curveSegments: 16,
+        bevelEnabled: true,
+        bevelThickness: 0.04,
+        bevelSize: 0.025,
+        bevelSegments: 5,
+      });
+      geometry.center();
+      return geometry;
+    });
+  }, []);
+  useEffect(
+    () => () => geometries.forEach((geometry) => geometry.dispose()),
+    [geometries],
+  );
+  useEffect(() => {
+    invalidate();
+  }, [rotation, expanded, invalidate]);
+  useFrame((state, elapsed) => {
+    // Only interaction schedules frames. Stop once the requested pose settles.
+    const dt = Math.min(elapsed, 0.05);
+    const target = expanded ? 1 : 0;
+    group.current.rotation.x = MathUtils.damp(
+      group.current.rotation.x,
+      rotation[0],
+      8,
+      dt,
     );
-    mesh.current.rotation.y = MathUtils.damp(
-      mesh.current.rotation.y,
-      -0.45 + Math.sin(t * 0.15) * 0.16 + state.pointer.x * 0.22,
-      3,
-      delta,
+    group.current.rotation.y = MathUtils.damp(
+      group.current.rotation.y,
+      rotation[1],
+      8,
+      dt,
     );
-    mesh.current.rotation.z = MathUtils.damp(
-      mesh.current.rotation.z,
-      -0.2 + Math.sin(t * 0.12) * 0.06,
-      3,
-      delta,
-    );
+    progress.current = MathUtils.damp(progress.current, target, 8, dt);
+    const t = progress.current;
+    s.current.position.set(-0.72 - t * 0.22, 0.2 + t * 0.12, 0.2 + t * 0.5);
+    l.current.position.set(0.72 + t * 0.22, -0.2 - t * 0.12, -0.15 - t * 0.35);
+    s.current.rotation.y = -t * 0.12;
+    l.current.rotation.y = t * 0.15;
+    const unsettled =
+      Math.abs(progress.current - target) +
+      Math.abs(group.current.rotation.x - rotation[0]) +
+      Math.abs(group.current.rotation.y - rotation[1]);
+    if (unsettled > 0.001) invalidate();
   });
   return (
-    <mesh
-      ref={mesh}
-      rotation={[0.2, -0.45, -0.2]}
-      castShadow
-      position={[0, 0.15, 0]}
-    >
-      <torusKnotGeometry args={[1.1, 0.34, 192, 32, 2, 3]} />
-      <meshPhysicalMaterial
-        color="#315bc7"
-        metalness={0.28}
-        roughness={0.25}
-        clearcoat={0.7}
-        clearcoatRoughness={0.2}
-      />
-    </mesh>
+    <group ref={group} rotation={[rotation[0], rotation[1], 0]}>
+      <mesh
+        ref={s}
+        geometry={geometries[0]}
+        position={[-0.72, 0.2, 0.2]}
+        castShadow
+      >
+        <meshPhysicalMaterial
+          attach="material-0"
+          color="#3159c9"
+          metalness={0.5}
+          roughness={0.23}
+          clearcoat={0.8}
+        />
+        <meshStandardMaterial
+          attach="material-1"
+          color="#c4ccd5"
+          metalness={1}
+          roughness={0.24}
+        />
+      </mesh>
+      <mesh
+        ref={l}
+        geometry={geometries[1]}
+        position={[0.72, -0.2, -0.15]}
+        castShadow
+      >
+        <meshStandardMaterial
+          attach="material-0"
+          color="#d3d8df"
+          metalness={1}
+          roughness={0.22}
+        />
+        <meshPhysicalMaterial
+          attach="material-1"
+          color="#2349b1"
+          metalness={0.5}
+          roughness={0.26}
+          clearcoat={0.7}
+        />
+      </mesh>
+    </group>
   );
 }
-
-function Lifecycle({ onReady, onFailure }) {
-  const { gl, invalidate } = useThree();
+function Studio({ onReady, onFailure }) {
+  const { gl, scene, invalidate } = useThree();
   useEffect(() => {
+    const generator = new PMREMGenerator(gl);
+    const room = new RoomEnvironment();
+    const environment = generator.fromScene(room, 0.04);
+    scene.environment = environment.texture;
+    room.dispose();
+    generator.dispose();
     const canvas = gl.domElement;
     const lost = (event) => {
       event.preventDefault();
@@ -66,24 +133,25 @@ function Lifecycle({ onReady, onFailure }) {
     return () => {
       cancelAnimationFrame(frame);
       canvas.removeEventListener("webglcontextlost", lost);
+      scene.environment = null;
+      environment.dispose();
     };
-  }, [gl, invalidate, onReady, onFailure]);
+  }, [gl, scene, invalidate, onReady, onFailure]);
   return null;
 }
-Knot.propTypes = { playing: PropTypes.bool.isRequired };
-Lifecycle.propTypes = {
-  onReady: PropTypes.func.isRequired,
-  onFailure: PropTypes.func.isRequired,
-};
-
-export default function SculptureScene({ playing, onReady, onFailure }) {
+export default function SculptureScene({
+  rotation,
+  expanded,
+  onReady,
+  onFailure,
+}) {
   return (
     <div className="sculpture-canvas" aria-hidden="true">
       <Canvas
         shadows
         dpr={[1, 1.5]}
-        frameloop={playing ? "always" : "demand"}
-        camera={{ position: [0, 0.3, 6.2], fov: 42 }}
+        frameloop="demand"
+        camera={{ position: [0, 0.15, 6.8], fov: 40 }}
         gl={{
           alpha: true,
           antialias: true,
@@ -91,33 +159,37 @@ export default function SculptureScene({ playing, onReady, onFailure }) {
           preserveDrawingBuffer: true,
         }}
       >
-        <ambientLight intensity={1.2} />
-        <hemisphereLight args={["#e7efff", "#b8afa0", 2.1]} />
+        <ambientLight intensity={0.5} />
         <directionalLight
           position={[3, 5, 4]}
-          intensity={4}
+          intensity={3}
           castShadow
           shadow-mapSize={[1024, 1024]}
           shadow-normalBias={0.03}
+          shadow-radius={4}
         />
-        <directionalLight position={[-4, 1, 2]} intensity={2} color="#afc5ff" />
-        <directionalLight position={[0, 2, -3]} intensity={3} color="#ffffff" />
-        <Knot playing={playing} />
+        <Monogram rotation={rotation} expanded={expanded} />
         <mesh
           rotation={[-Math.PI / 2, 0, 0]}
-          position={[0, -1.65, 0]}
+          position={[0, -1.45, 0]}
           receiveShadow
         >
           <planeGeometry args={[20, 20]} />
           <shadowMaterial transparent opacity={0.09} />
         </mesh>
-        <Lifecycle onReady={onReady} onFailure={onFailure} />
+        <Studio onReady={onReady} onFailure={onFailure} />
       </Canvas>
     </div>
   );
 }
-SculptureScene.propTypes = {
-  playing: PropTypes.bool.isRequired,
+const poseProps = {
+  rotation: PropTypes.arrayOf(PropTypes.number).isRequired,
+  expanded: PropTypes.bool.isRequired,
+};
+const lifecycleProps = {
   onReady: PropTypes.func.isRequired,
   onFailure: PropTypes.func.isRequired,
 };
+Monogram.propTypes = poseProps;
+Studio.propTypes = lifecycleProps;
+SculptureScene.propTypes = { ...poseProps, ...lifecycleProps };

@@ -12,13 +12,6 @@
   font-weight: 600 700;
   font-display: swap;
 }
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/instrument-serif.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
 :root {
   font-family: "DM Sans", sans-serif;
   color: #252923;
@@ -91,15 +84,16 @@ h3 {
 }
 h1,
 h2 {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
 }
 h1 {
-  font-size: clamp(3.4rem, 6.7vw, 6rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(2.8rem, 5.8vw, 5.2rem);
+  letter-spacing: -0.04em;
 }
 h2 {
-  font-size: 2.7rem;
-  letter-spacing: -0.02em;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
 }
 h3 {
   font-size: 1.25rem;
@@ -259,6 +253,33 @@ main:focus {
   aspect-ratio: 1;
   isolation: isolate;
 }
+.monogram-stage[role="button"] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.monogram-stage[role="button"]:active {
+  cursor: grabbing;
+}
+.monogram-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.monogram-stage .sculpture-canvas,
+.monogram-stage img {
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .sculpture-canvas,
 .sculpture-poster {
   position: absolute;
@@ -271,30 +292,6 @@ main:focus {
 }
 .poster-hidden {
   visibility: hidden;
-}
-.sculpture figcaption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.75rem;
-  color: var(--muted);
-  padding-inline: 28px;
-}
-.sculpture button {
-  border: 0;
-  background: transparent;
-  padding: 10px 0;
-  min-height: 44px;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.sculpture button:hover {
-  color: var(--accent);
-}
-.sculpture-static {
-  font-size: 0.7rem;
 }
 .section-heading {
   display: flex;
@@ -699,9 +696,6 @@ main:focus {
   .hero-statement {
     font-size: 1.35rem;
   }
-  .sculpture figcaption {
-    padding-inline: 8px;
-  }
   .featured-grid {
     gap: 28px;
   }
@@ -747,7 +741,7 @@ main:focus {
     gap: 10px;
   }
   .hero-copy h1 {
-    font-size: 4.8rem;
+    font-size: 3.75rem;
   }
   .hero-role {
     margin-bottom: 23px;
@@ -770,16 +764,12 @@ main:focus {
     max-height: 310px;
     aspect-ratio: 1.18;
   }
-  .sculpture figcaption {
-    font-size: 0.7rem;
-    padding-inline: 12px;
-  }
   .section-heading {
     padding-top: 25px;
     margin-bottom: 26px;
   }
   .section-heading h2 {
-    font-size: 2.3rem;
+    font-size: 1.8rem;
   }
   .featured-grid {
     grid-template-columns: 1fr;
@@ -804,7 +794,7 @@ main:focus {
     padding: 45px 0 55px;
   }
   .experience-preview h2 {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
   .footer-invitation {
     align-items: flex-start;
@@ -813,7 +803,7 @@ main:focus {
     gap: 10px;
   }
   .footer-invitation h2 {
-    font-size: 2.25rem;
+    font-size: 1.8rem;
   }
   .footer-bottom {
     align-items: flex-start;
@@ -825,7 +815,7 @@ main:focus {
     padding-bottom: 50px;
   }
   .page h1 {
-    font-size: 3.5rem;
+    font-size: 2.7rem;
   }
   .page-intro {
     font-size: 1rem;
