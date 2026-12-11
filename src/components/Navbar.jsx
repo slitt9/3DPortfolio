@@ -1,5 +1,4 @@
 import { NavLink, Link } from "react-router-dom";
-import Arrow from "./Arrow";
 export default function Navbar() {
   return (
     <header className="site-header container">
@@ -16,7 +15,7 @@ export default function Navbar() {
           target="_blank"
           rel="noreferrer"
         >
-          Résumé <Arrow />
+          Résumé
         </a>
       </nav>
     </header>

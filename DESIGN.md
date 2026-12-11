@@ -1,9 +1,13 @@
 # Portfolio design
-## Direction
-Warm editorial layout with a blue-and-metal SL monogram. DM Sans semibold headings and regular body text, self-hosted. Off-white paper surface, charcoal ink, muted olive-gray secondary text, cobalt links. The user's chosen direction supersedes the old floating-island visual system.
-## Composition
-1100px reading container. Header contains name, Work, About, Contact, and Resume. The homepage pairs a large name and concise developer introduction with the sculpture; selected work starts in the first desktop viewport. Project images are actual screenshots, uncropped. Project pages use horizontal editorial entries separated by rules, not floating cards. About presents professional experience before education and skills. Contact has an email fallback and progressive form states.
-## Tokens and behavior
-Background #f7f7f2; ink #252923; secondary #62665d; accent #254fbd; border #d9dcd1. Display size 2.7-5.2rem, body 1rem with 1.65 leading. Controls minimum 44px, visible focus, wrapping navigation, no hover-only information. The monogram moves only in response to drag, click, or keyboard input and stops rendering when settled. No idle animation, slogan, or pause control. Reduced-motion uses the static image. Mobile uses a static capture with optional 3D activation. No live link for Game of Liars.
-## Verification
-Inspect home, work, about, and contact at desktop and phone sizes. Exercise routing, resume, contact validation/success/failure, clipboard failure, missing images, WebGL failure, reduced motion, and large text. Save screenshots. Browser emulation does not establish physical-device performance.
+
+## Approved direction
+A personal research desk as the homepage interface. Sahil is a curious developer who spends much of his time researching stocks and investments. The desk contains a working laptop, a market-interest notebook, and an introductory note. Soccer and training appear only as a soccer-ball sticker and a Zyzz photo sticker on the laptop. No research-paper section or invented investment results.
+
+## Visual system
+DM Sans, compact introduction, warm mineral desk, charcoal text, forest-green notebook and selected controls. The scene spans the page rather than sitting beside a marketing headline. No repeated diagonal arrows. Ordinary links use underlines, project entries retain their real screenshots. Header links keep work, background, contact and resume immediately accessible.
+
+## Interaction and resilience
+Objects select matching HTML content; equivalent labeled buttons work with keyboards and assistive technology. Dragging changes the view, reset restores it. Demand-rendered WebGL has no idle animation. Small screens start with a real scene capture and can opt into 3D. Reduced motion and WebGL failure retain the image and complete navigation. Never use the canvas as the only way to reach content.
+
+## Verify
+Inspect 1440px desktop, 390px phone and 320px at enlarged text. Test object picking, index controls, reset, reduced motion, context loss, routes, resume, form failure/retry and missing images. Save screenshots; no physical-device performance claim.

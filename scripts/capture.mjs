@@ -15,10 +15,10 @@ for (const [device, width, height] of [
     await page.goto(`http://127.0.0.1:5175${route}`);
     await page.evaluate(() => document.fonts.ready);
     if (route === "/" && device === "desktop") {
-      await page.locator(".monogram-stage[data-ready=true]").waitFor();
+      await page.locator(".desk-stage[data-ready=true]").waitFor();
       await page.waitForTimeout(500);
       await page
-        .locator(".home-hero")
+        .locator(".desk-home")
         .screenshot({ path: "public/social-preview.png" });
     }
     for (const img of await page.locator("img").all()) {

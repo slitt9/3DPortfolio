@@ -883,3 +883,269 @@ main:focus {
     transition: none !important;
   }
 }
+
+/* The homepage is an explorable workspace, with a readable HTML index. */
+:root {
+  --accent: #285342;
+  --soft: #e8e9df;
+}
+.site-header {
+  min-height: 88px;
+}
+.text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.desk-intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  padding-block: 38px 32px;
+  align-items: center;
+}
+.desk-intro h1 {
+  font-size: clamp(2.6rem, 4vw, 3.7rem);
+}
+.desk-intro p {
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+}
+.desk-intro > p {
+  max-width: 42ch;
+  color: var(--muted);
+  margin: 0;
+}
+.desk-intro > p span {
+  display: block;
+  font-size: 0.75rem;
+  margin-top: 12px;
+}
+.desk-experience {
+  max-width: 1600px;
+  margin: auto;
+}
+.desk-stage {
+  position: relative;
+  height: clamp(420px, 47vw, 650px);
+  background: #d5cebd;
+  overflow: hidden;
+}
+.desk-canvas,
+.desk-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.desk-poster {
+  object-fit: cover;
+}
+.desk-canvas {
+  touch-action: none;
+}
+.desk-controls {
+  position: absolute;
+  bottom: 16px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.75rem;
+  color: #3a443a;
+  pointer-events: none;
+}
+.desk-controls button {
+  pointer-events: auto;
+  border: 0;
+  background: #f7f7f2;
+  padding: 10px 16px;
+  color: #243e31;
+  min-height: 44px;
+  border-radius: 3px;
+}
+.desk-index {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+  background: #f0f0e9;
+}
+.desk-index button {
+  text-align: left;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  padding: 22px 36px;
+  color: var(--ink);
+}
+.desk-index button:last-child {
+  border-right: 0;
+}
+.desk-index button span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.desk-index button strong {
+  font-weight: 600;
+  font-size: 1rem;
+}
+.desk-index button[aria-pressed="true"] {
+  background: #263f34;
+  color: #f7f7f2;
+}
+.desk-index button[aria-pressed="true"] span {
+  color: #d1dccd;
+}
+.desk-index button:hover {
+  background: #e0e5d9;
+}
+.desk-index button[aria-pressed="true"]:hover {
+  background: #304e40;
+}
+.desk-index button:focus-visible {
+  outline-offset: -5px;
+  outline-color: #98ac75;
+}
+.desk-detail {
+  padding-block: 40px 65px;
+  min-height: 320px;
+}
+.desk-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.desk-detail h2 {
+  font-size: 1.65rem;
+}
+.desk-projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 42px;
+}
+.desk-projects a {
+  display: block;
+}
+.desk-projects a:hover h3 {
+  text-decoration: underline;
+}
+.desk-projects h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+.desk-projects p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.desk-projects span {
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+.desk-personal {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 70px;
+}
+.desk-personal p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+.site-footer .footer-invitation {
+  margin-bottom: 24px;
+}
+.site-footer .footer-invitation h2 {
+  font-size: 1.6rem;
+}
+@media (max-width: 700px) {
+  .desk-intro {
+    display: block;
+    padding-block: 26px;
+  }
+  .desk-intro > p {
+    margin-top: 18px;
+    font-size: 0.9rem;
+  }
+  .desk-intro > p span {
+    font-size: 0.7rem;
+  }
+  .desk-stage {
+    height: 350px;
+  }
+  .desk-poster {
+    object-fit: cover;
+    object-position: center;
+  }
+  .desk-controls {
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+    align-items: flex-end;
+    font-size: 0.7rem;
+  }
+  .desk-controls span {
+    max-width: 23ch;
+  }
+  .desk-index button {
+    padding: 15px 12px;
+    overflow-wrap: anywhere;
+  }
+  .desk-index button strong {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    display: block;
+  }
+  .desk-index button span {
+    font-size: 0.65rem;
+  }
+  .desk-projects {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .desk-projects a {
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .desk-detail {
+    padding-block: 30px 35px;
+  }
+  .desk-detail-heading {
+    margin-bottom: 8px;
+  }
+  .desk-personal {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+.desk-still {
+  position: absolute;
+  top: 16px;
+  right: 28px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 3px;
+  background: #f7f7f2;
+  color: #243e31;
+  font-size: 0.75rem;
+}
+.desk-index {
+  scroll-margin-top: 24px;
+}
+.desk-index button:focus-visible {
+  outline-color: var(--accent);
+}
+.desk-index button[aria-pressed="true"]:focus-visible {
+  outline-color: #d8e6bc;
+}
+@media (max-width: 700px) {
+  .desk-still {
+    right: 16px;
+    top: 12px;
+  }
+}

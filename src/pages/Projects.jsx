@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { projects } from "../data/projects";
-import Arrow from "../components/Arrow";
 import ProjectImage from "../components/ProjectImage";
 export default function Projects() {
   const { hash } = useLocation();
@@ -57,7 +56,7 @@ export default function Projects() {
                       rel="noreferrer"
                       aria-label={`View ${project.name} on GitHub`}
                     >
-                      {project.sourceLabel || "View code"} <Arrow />
+                      {project.sourceLabel || "View code"}
                     </a>
                   )}
                   {project.live && (
@@ -68,7 +67,7 @@ export default function Projects() {
                       rel="noreferrer"
                       aria-label={`Visit ${project.name}`}
                     >
-                      Visit project <Arrow />
+                      Visit project
                     </a>
                   )}
                 </div>

@@ -1,6 +1,6 @@
 # Sahil Litt — Portfolio
 
-Professional portfolio built with React, Vite, and a lazy-loaded React Three Fiber sculpture.
+Personal portfolio built with React, Vite, and a lazy-loaded interactive React Three Fiber desk.
 
 ## Run locally
 
@@ -37,8 +37,13 @@ Configure `VITE_APP_EMAILJS_PUBLIC_KEY`, `VITE_APP_EMAILJS_SERVICE_ID`, and `VIT
 
 ## 3D and accessibility
 
-The sculpture loads only on the homepage. It is opt-in on small screens and static with reduced motion. Drag or use arrow keys to rotate; click or press Enter to separate the letters; Escape resets. Rendering stops when interaction settles, with no idle animation or visible caption controls. WebGL failures fall back to a captured still. The content, resume, and navigation work independently of 3D.
+The desk loads only on the homepage. It is opt-in on small screens and static with reduced motion. Drag to inspect the objects, or use the labeled HTML buttons to select content with a keyboard. Reset view restores the camera; Use still image exits 3D. Rendering is demand-driven with no idle animation. WebGL failures fall back to a captured still. The content, resume, and navigation work independently of 3D.
 
 ## Deployment
 
 Vercel builds from GitHub `main`. Existing `/projects`, `/about`, and `/contact` routes are preserved. The old model assets remain in Git history/source but are not imported or shipped in the application bundle. Self-hosted fonts include their OFL licenses.
+
+## Desk redesign
+The homepage uses a locally modeled React Three Fiber desk. Select the laptop, notebook or note, or use the accessible controls below it. Drag to inspect; Reset view restores the camera. Mobile can enable 3D; reduced motion and WebGL failure retain a still image and full HTML navigation.
+
+Laptop photo source: [Shavershian Fitness — Zyzz](https://shavershianfitness.com/pages/zyzz), [original photograph](https://cdn.shopify.com/s/files/1/0054/3067/3490/files/Zyzz-and-Turtle-at-a-festival_1.jpg). Used as the user-requested Zyzz sticker. Photo remains credited to its original source; no ownership claimed.

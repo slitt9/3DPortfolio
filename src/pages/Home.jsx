@@ -1,110 +1,96 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import Sculpture from "../components/Sculpture";
-import Arrow from "../components/Arrow";
-import ProjectImage from "../components/ProjectImage";
+import Desk from "../components/Desk";
 import { projects } from "../data/projects";
 export default function Home() {
-  const featured = [projects[0], projects[2]];
+  const [selected, setSelected] = useState("work");
+  const select = (id) => {
+    setSelected(id);
+    document.querySelector(".desk-index")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+    });
+  };
   return (
-    <div className="container">
-      <section className="home-hero" aria-labelledby="home-title">
-        <div className="hero-copy">
-          <h1 id="home-title">Sahil Litt.</h1>
-          <p className="hero-role">Software developer · Vancouver, BC</p>
-          <p className="hero-statement">
-            Thoughtful interfaces.
-            <br />
-            Reliable systems.
-            <br />
-            <span>Software that connects them.</span>
-          </p>
-          <p className="hero-description">
-            I build across the stack, from real-time multiplayer games to tools
-            that make everyday work easier. Studying Cognitive Systems at UBC.
-          </p>
-          <div className="hero-actions">
-            <Link className="button" to="/projects">
-              View selected work <Arrow />
-            </Link>
-            <a
-              className="text-link"
-              href="/sahil-litt-resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Read my résumé <Arrow />
-            </a>
-          </div>
+    <div className="desk-home">
+      <header className="desk-intro container">
+        <div>
+          <h1>Sahil Litt.</h1>
+          <p>Software developer. Curious individual.</p>
         </div>
-        <Sculpture />
-      </section>
-      <section className="selected-work" aria-labelledby="selected-heading">
-        <div className="section-heading">
-          <h2 id="selected-heading">Selected work</h2>
-          <Link className="text-link" to="/projects">
-            All projects <Arrow />
-          </Link>
-        </div>
-        <div className="featured-grid">
-          {featured.map((project) => (
-            <article key={project.id}>
-              <Link
-                className="project-preview-link"
-                to={`/projects#${project.id}`}
-                aria-label={`Explore ${project.name}`}
-              >
-                <ProjectImage
-                  src={project.image}
-                  name={project.name}
-                  tone={project.id === "game-of-liars" ? "blue" : "sage"}
-                />
-              </Link>
-              <div className="project-title-row">
-                <h3>
-                  <Link to={`/projects#${project.id}`}>{project.name}</Link>
-                </h3>
-                <Arrow />
-              </div>
-              <p>{project.summary}</p>
-              <p className="project-meta">
-                {project.technologies.slice(0, 4).join(" / ")}
-              </p>
-            </article>
-          ))}
-        </div>
-        <Link className="project-note" to="/projects#souvenote">
-          <span>
-            Also built <strong>Souvenote</strong> — a digital greeting card
-            platform through RiipenUp.
-          </span>
-          <Arrow />
-        </Link>
-      </section>
+        <p>
+          I spend a lot of time building software and researching stocks. This
+          is a little space for both.
+          <span>Vancouver, BC · Cognitive Systems at UBC</span>
+        </p>
+      </header>
+      <Desk selected={selected} onSelect={select} />
       <section
-        className="experience-preview"
-        aria-labelledby="experience-heading"
+        id="desk-detail"
+        className="desk-detail container"
+        aria-live="polite"
+        aria-atomic="true"
       >
-        <div>
-          <h2 id="experience-heading">
-            Building beyond
-            <br />
-            the classroom.
-          </h2>
-          <Link className="text-link" to="/about">
-            More about me <Arrow />
-          </Link>
-        </div>
-        <div>
-          <p className="experience-date">May — August 2026</p>
-          <h3>Software Developer</h3>
-          <p className="organization">Vancouver Community Network</p>
-          <p>
-            Built a reproducible Docker development environment for CiviCRM,
-            automated setup with Python, and extended the platform with custom
-            PHP extensions and a token-based theming system.
-          </p>
-          <p className="project-meta">Docker / Python / PHP / CiviCRM</p>
-        </div>
+        {selected === "work" && (
+          <>
+            <div className="desk-detail-heading">
+              <h2>On the laptop</h2>
+              <Link className="text-link" to="/projects">
+                View selected work
+              </Link>
+            </div>
+            <div className="desk-projects">
+              {[projects[0], projects[1], projects[4]].map((p) => (
+                <Link key={p.id} to={`/projects#${p.id}`}>
+                  <h3>{p.name}</h3>
+                  <p>{p.summary}</p>
+                  <span>{p.category}</span>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
+        {selected === "markets" && (
+          <div className="desk-personal">
+            <h2>Usually down a rabbit hole.</h2>
+            <div>
+              <p>
+                Most of my free time goes into researching stocks and
+                investments. I’m interested in equity markets and data analysis,
+                and I like having something new to figure out.
+              </p>
+              <p>
+                That interest also shows up in what I build. InvestorRadar is a
+                project for exploring stock data and trends.
+              </p>
+              <Link className="text-link" to="/projects#investorradar">
+                Explore InvestorRadar
+              </Link>
+            </div>
+          </div>
+        )}
+        {selected === "about" && (
+          <div className="desk-personal">
+            <h2>A bit about me.</h2>
+            <div>
+              <p>
+                I’m Sahil, a curious individual studying Cognitive Systems at
+                UBC, with a minor in Data Science. I build across the stack,
+                from multiplayer games to development tools.
+              </p>
+              <p>
+                I’m based in Vancouver. Most recently, I worked on development
+                environments, Python automation, and CiviCRM extensions at
+                Vancouver Community Network.
+              </p>
+              <Link className="text-link" to="/about">
+                More about me
+              </Link>
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );

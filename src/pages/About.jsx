@@ -1,12 +1,9 @@
-import Arrow from "../components/Arrow";
 export default function About() {
   return (
     <div className="page container">
       <header className="about-heading">
         <h1>
-          Curious about people.
-          <br />
-          Driven to build.
+          A little more about me.
         </h1>
         <div className="about-intro">
           <p>
@@ -20,7 +17,9 @@ export default function About() {
             systems that make those experiences reliable.
           </p>
           <p>
-            I’m also interested in data analysis and equity markets.
+            I’m curious by nature. Outside of building software, I spend most of
+            my time researching stocks and investments. I’m especially interested
+            in data analysis and equity markets.
           </p>
           <a
             className="text-link"
@@ -28,7 +27,7 @@ export default function About() {
             target="_blank"
             rel="noreferrer"
           >
-            View my résumé <Arrow />
+            View my résumé
           </a>
         </div>
       </header>

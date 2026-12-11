@@ -1,6 +1,5 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import Arrow from "../components/Arrow";
 const email = "sahillitt@hotmail.com";
 const emptyForm = { name: "", email: "", message: "" };
 export default function Contact() {
@@ -63,7 +62,7 @@ export default function Contact() {
         <section className="contact-details" aria-label="Contact details">
           <h2>Email me directly</h2>
           <a className="contact-email" href={`mailto:${email}`}>
-            {email} <Arrow />
+            {email}
           </a>
           <button className="copy-button" onClick={copyEmail}>
             Copy email address
@@ -80,7 +79,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
             >
-              GitHub <Arrow />
+              GitHub
             </a>
             <a
               className="text-link"
@@ -88,7 +87,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn <Arrow />
+              LinkedIn
             </a>
           </div>
           <p className="muted">Based in Vancouver, British Columbia.</p>
@@ -136,7 +135,7 @@ export default function Contact() {
               disabled={state === "sending"}
             >
               {state === "sending" ? "Sending…" : "Send message"}
-              <Arrow />
+
             </button>
             {state === "success" && (
               <p className="form-success" role="status">
@@ -158,7 +157,7 @@ export default function Contact() {
               what you’re working on or the opportunity you have in mind.
             </p>
             <a className="button" href={`mailto:${email}`}>
-              Write an email <Arrow />
+              Write an email
             </a>
           </section>
         )}
