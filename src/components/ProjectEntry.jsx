@@ -17,7 +17,7 @@ export default function ProjectEntry({ project: p, position, home = false }) {
         <p className="project-summary">{p.summary}</p>
         {p.detail && <p>{p.detail}</p>}
         {p.outcome && <strong className="project-outcome">{p.outcome}</strong>}
-        {!home && p.technologies && (
+        {p.technologies && (
           <p className="project-meta">{p.technologies.join(" / ")}</p>
         )}
         <div className="project-actions">

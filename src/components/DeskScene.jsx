@@ -30,8 +30,8 @@ const screenDrawing = (c, w, h) => {
   c.fillStyle = "#f5f2e6";
   c.font = "500 62px sans-serif";
   c.fillText("Selected work", 60, 170);
-  featured.slice(0, 3).forEach(({ name, category }, i) => {
-    const y = 285 + i * 130;
+  featured.forEach(({ name, category }, i) => {
+    const y = 255 + i * 108;
     c.strokeStyle = "#44605a";
     c.beginPath();
     c.moveTo(60, y - 45);

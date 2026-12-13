@@ -39,6 +39,30 @@ export const projects = [
     ],
   },
   {
+    id: "investorradar",
+    name: "InvestorRadar",
+    category: "Financial data engineering",
+    image: investorradar,
+    summary:
+      "A stock screener that combines market prices with company financials from SEC filings.",
+    detail:
+      "I built the screener in TypeScript and Next.js with a Python Flask API. Background jobs pull data from SEC EDGAR and yfinance into SQLite. Indexed snapshots let users filter by market cap and P/E ratio without fetching fresh quotes on every request.",
+    technologies: ["TypeScript", "Next.js", "Python", "Flask", "SQL", "SQLite"],
+    source: "https://github.com/slitt9/investorRadar",
+  },
+  {
+    id: "smart-parking",
+    name: "Smart Parking Management System",
+    category: "Relational database design",
+    image: smart,
+    summary:
+      "A parking management application for tracking vehicles, passes and occupancy across parkades.",
+    detail:
+      "I designed a normalized Oracle schema with composite keys and foreign key constraints. The React client calls a JavaScript API built with Node.js and Express. I used SQL joins, nested aggregations and relational division to query parking records and generate reports.",
+    technologies: ["JavaScript", "React", "Node.js", "Express", "SQL", "Oracle Database"],
+    source: "https://github.com/slitt9/Smart-Parking-Management-System",
+  },
+  {
     id: "game-of-liars",
     name: "Game of Liars",
     category: "Real-time multiplayer",
@@ -71,27 +95,6 @@ export const projects = [
     technologies: ["React", "Vite", "styled-components"],
     source: "https://github.com/randeepsidhu1/SikhyaPunjab",
     live: "https://sikhyapunjab.vercel.app",
-  },
-  {
-    id: "smart-parking",
-    name: "Smart Parking Management System",
-    category: "Database systems",
-    image: smart,
-    summary:
-      "A full-stack system for managing vehicles, parkades, passes, and parking operations.",
-    detail:
-      "Designed a normalized Oracle database with 16+ tables, foreign keys, and constraints. Implemented CRUD workflows and advanced SQL queries for analytics and reporting.",
-    technologies: ["React", "Node.js", "Express", "Oracle", "SQL"],
-    source: "https://github.com/slitt9/Smart-Parking-Management-System",
-  },
-  {
-    id: "investorradar",
-    name: "InvestorRadar",
-    category: "Data exploration",
-    image: investorradar,
-    summary:
-      "A web app for exploring stock market data, identifying trends, and making market information easier to understand.",
-    source: "https://github.com/slitt9/investorradar",
   },
   {
     id: "snowball-skirmish",
