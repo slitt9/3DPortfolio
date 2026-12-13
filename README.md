@@ -35,15 +35,13 @@ Game of Liars deliberately has no live link. Souvenote has no invented screensho
 
 Configure `VITE_APP_EMAILJS_PUBLIC_KEY`, `VITE_APP_EMAILJS_SERVICE_ID`, and `VITE_APP_EMAILJS_TEMPLATE_ID` in Vercel or a local `.env`. These are public browser configuration values; never add private API credentials. Without them, the page offers direct email instead. Check the EmailJS template recipient and reply-to configuration when changing email addresses.
 
-## 3D and accessibility
+## Interactive desk
 
-The desk loads only on the homepage. It is opt-in on small screens and static with reduced motion. Drag to inspect the objects, or use the labeled HTML buttons to select content with a keyboard. Reset view restores the camera; Use still image exits 3D. Rendering is demand-driven with no idle animation. WebGL failures fall back to a captured still. The content, resume, and navigation work independently of 3D.
+The desk loads automatically on all screen sizes. Horizontal dragging changes the camera with no inertia or autoplay. The laptop, notebook and note navigate to Work, Research and About. Keyboard links and the still fallback expose those destinations independently of WebGL. Reduced motion preserves direct manipulation.
+
+Case study content lives in src/data/studies.js. The Research page accepts dated journal entries and shows open questions separately.
 
 ## Deployment
-
-Vercel builds from GitHub `main`. Existing `/projects`, `/about`, and `/contact` routes are preserved. The old model assets remain in Git history/source but are not imported or shipped in the application bundle. Self-hosted fonts include their OFL licenses.
-
-## Desk redesign
-The homepage uses a locally modeled React Three Fiber desk. Select the laptop, notebook or note, or use the accessible controls below it. Drag to inspect; Reset view restores the camera. Mobile can enable 3D; reduced motion and WebGL failure retain a still image and full HTML navigation.
+Vercel builds from GitHub main.
 
 Laptop photo source: [Shavershian Fitness — Zyzz](https://shavershianfitness.com/pages/zyzz), [original photograph](https://cdn.shopify.com/s/files/1/0054/3067/3490/files/Zyzz-and-Turtle-at-a-festival_1.jpg). Used as the user-requested Zyzz sticker. Photo remains credited to its original source; no ownership claimed.

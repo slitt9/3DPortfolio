@@ -11,15 +11,24 @@ for (const [device, width, height] of [
   ["phone", 390, 844],
 ]) {
   await page.setViewportSize({ width, height });
-  for (const route of ["/", "/projects", "/about", "/contact"]) {
+  for (const route of [
+    "/",
+    "/projects",
+    "/research",
+    "/projects/game-of-liars",
+    "/about",
+    "/contact",
+  ]) {
     await page.goto(`http://127.0.0.1:5175${route}`);
     await page.evaluate(() => document.fonts.ready);
     if (route === "/" && device === "desktop") {
       await page.locator(".desk-stage[data-ready=true]").waitFor();
       await page.waitForTimeout(500);
-      await page
-        .locator(".desk-home")
-        .screenshot({ path: "public/social-preview.png" });
+      await page.screenshot({
+        path: "public/social-preview.jpg",
+        quality: 86,
+        clip: { x: 0, y: 0, width: 1440, height: 756 },
+      });
     }
     for (const img of await page.locator("img").all()) {
       await img.scrollIntoViewIfNeeded();
@@ -27,7 +36,7 @@ for (const [device, width, height] of [
     }
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({
-      path: `artifacts/${device}-${route.slice(1) || "home"}.png`,
+      path: `artifacts/${device}-${route.slice(1).replaceAll("/", "-") || "home"}.png`,
       fullPage: true,
     });
     if (
@@ -45,6 +54,6 @@ await page.screenshot({
   path: "artifacts/phone-large-text.png",
   fullPage: true,
 });
-console.log(JSON.stringify({ runtimeErrors: errors, screenshots: 9 }));
+console.log(JSON.stringify({ runtimeErrors: errors, screenshots: 13 }));
 await browser.close();
 if (errors.length) process.exitCode = 1;

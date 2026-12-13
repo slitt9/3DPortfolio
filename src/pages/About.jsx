@@ -2,32 +2,31 @@ export default function About() {
   return (
     <div className="page container">
       <header className="about-heading">
-        <h1>
-          A little more about me.
-        </h1>
+        <h1>About</h1>
         <div className="about-intro">
           <p>
-            I’m Sahil, a software developer based in Vancouver. I study
-            Cognitive Systems at the University of British Columbia, with a
-            minor in Data Science.
+            I’m a software developer in Vancouver studying Cognitive Systems at
+            the University of British Columbia, with a minor in Data Science.
           </p>
           <p>
-            My work spans interfaces, APIs, databases, and development tooling.
-            I’m interested in how people use software, and in building the
-            systems that make those experiences reliable.
+            Computational cognition gives me a way to think about what people
+            know when they make a decision. That matters in software. When an AI
+            system suggests a change to a booking, what evidence does a
+            dispatcher need before accepting it?
           </p>
           <p>
-            I’m curious by nature. Outside of building software, I spend most of
-            my time researching stocks and investments. I’m especially interested
-            in data analysis and equity markets.
+            My interest in entrepreneurship comes from questions like that. I
+            look at how a business handles everyday work and where automation
+            would help. Outside of software, I spend much of my time researching
+            stocks, analyzing company data and following equity markets.
           </p>
           <a
             className="text-link"
             href="/sahil-litt-resume.pdf"
-            target="_blank"
+            download
             rel="noreferrer"
           >
-            View my résumé
+            Download résumé
           </a>
         </div>
       </header>

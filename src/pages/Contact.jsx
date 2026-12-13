@@ -52,11 +52,7 @@ export default function Contact() {
   return (
     <div className="page container">
       <header className="page-heading">
-        <h1>Let’s get in touch.</h1>
-        <p className="page-intro">
-          Have a role, a project, or a question in mind? I’d be happy to hear
-          from you.
-        </p>
+        <h1>Contact</h1>
       </header>
       <div className="contact-layout">
         <section className="contact-details" aria-label="Contact details">
@@ -135,7 +131,6 @@ export default function Contact() {
               disabled={state === "sending"}
             >
               {state === "sending" ? "Sending…" : "Send message"}
-
             </button>
             {state === "success" && (
               <p className="form-success" role="status">
@@ -149,18 +144,7 @@ export default function Contact() {
               </p>
             )}
           </form>
-        ) : (
-          <section className="contact-alternative">
-            <h2>A conversation starts here.</h2>
-            <p>
-              Email is the best way to reach me. Send a little context about
-              what you’re working on or the opportunity you have in mind.
-            </p>
-            <a className="button" href={`mailto:${email}`}>
-              Write an email
-            </a>
-          </section>
-        )}
+        ) : null}
       </div>
     </div>
   );

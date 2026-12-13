@@ -6,13 +6,15 @@ test("homepage is readable without animation and preserves the project link rest
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Sahil Litt.",
+    "Sahil Litt",
   );
-  await expect(
-    page.getByRole("link", { name: "View selected work" }),
-  ).toBeVisible();
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await page.getByRole("link", { name: "View selected work" }).click();
+  await expect(page.getByRole("link", { name: "All projects" })).toBeVisible();
+  await expect(page.locator(".desk-stage")).toHaveAttribute(
+    "data-ready",
+    "true",
+    { timeout: 30000 },
+  );
+  await page.getByRole("link", { name: "All projects" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect(
     page.getByRole("heading", { name: "Souvenote", exact: true }),
@@ -28,6 +30,9 @@ test("all pages fit phone and enlarged text widths", async ({ page }) => {
     "/projects",
     "/about",
     "/contact",
+    "/research",
+    "/projects/dispatch",
+    "/projects/game-of-liars",
     "/missing-page",
   ]) {
     await page.goto(route);
@@ -106,13 +111,13 @@ test("contact validates, handles failure, preserves the draft, and retries succe
   });
 });
 
-test("footer navigation puts keyboard focus at the new page content", async ({
+test("header navigation puts keyboard focus at the new page content", async ({
   page,
 }) => {
   await page.goto("/about");
-  await page.getByRole("link", { name: "Let’s talk" }).focus();
+  await page.getByRole("link", { name: "Research" }).focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page).toHaveURL(/\/research$/);
   await expect(page.locator("main")).toBeFocused();
 });
 
@@ -134,7 +139,7 @@ test("a lost WebGL context falls back without breaking the page", async ({
     );
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.locator(".desk-poster")).toBeVisible();
-  await page.getByRole("link", { name: "View selected work" }).click();
+  await page.getByRole("link", { name: "All projects" }).click();
   await expect(
     page.getByRole("heading", { name: "Souvenote", exact: true }),
   ).toBeVisible();
@@ -165,92 +170,62 @@ test("image failure and clipboard denial have readable recovery states", async (
   ).toBeVisible();
 });
 
-test("desk controls expose personal content without WebGL and support keyboard navigation", async ({
-  page,
+test("mobile desk responds immediately to touch and allows vertical scrolling", async ({
+  browser,
+  baseURL,
 }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const notebook = page.getByRole("button", {
-    name: "Notebook What I’m curious about",
+  const page = await browser.newPage({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    reducedMotion: "reduce",
   });
-  await notebook.focus();
-  await page.keyboard.press("Enter");
-  await expect(notebook).toHaveAttribute("aria-pressed", "true");
-  await expect(
-    page.getByRole("heading", { name: "Usually down a rabbit hole." }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Explore InvestorRadar" }).click();
-  await expect(page).toHaveURL(/\/projects#investorradar$/);
-  await expect(page.locator("#investorradar")).toBeFocused();
-});
-
-test("mobile desk is opt-in, rotates on drag and resets", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await page.getByRole("button", { name: "Explore in 3D" }).click();
   await expect(page.locator(".desk-stage")).toHaveAttribute(
     "data-ready",
     "true",
     { timeout: 30000 },
   );
-  await page.waitForTimeout(1000);
+  await expect(page.locator(".desk-stage button")).toHaveCount(0);
   const canvas = page.locator("canvas");
-  const initial = await canvas.evaluate((c) => c.toDataURL());
+  expect(
+    await canvas.evaluate((c) => getComputedStyle(c).touchAction),
+  ).toContain("pan-y");
+  await canvas.tap({ position: { x: 248, y: 157 } });
+  await expect(page).toHaveURL(/research$/);
+  await page.close();
+});
+test("desk and editorial project routes", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 850 });
+  await page.goto("/");
+  await expect(page.locator(".desk-stage")).toHaveAttribute(
+    "data-ready",
+    "true",
+    { timeout: 30000 },
+  );
+  const canvas = page.locator("canvas");
   const box = await canvas.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.move(box.x + 250, box.y + 130);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2 + 70, box.y + box.height / 2, {
-    steps: 8,
-  });
+  await page.mouse.move(box.x + 320, box.y + 130, { steps: 8 });
   await page.mouse.up();
-  await page.waitForTimeout(300);
-  expect(await canvas.evaluate((c) => c.toDataURL())).not.toBe(initial);
-  await page.getByRole("button", { name: "Reset view" }).click();
-  await page.waitForTimeout(300);
-  expect(await canvas.evaluate((c) => c.toDataURL())).toBe(initial);
-});
-
-test("desk objects open their matching content", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await expect(page).toHaveURL(/\/$/);
+  await page.reload();
   await expect(page.locator(".desk-stage")).toHaveAttribute(
     "data-ready",
     "true",
     { timeout: 30000 },
   );
-  const box = await page.locator("canvas").boundingBox();
-  await page.mouse.click(box.x + 900, box.y + 440);
-  await expect(
-    page.getByRole("heading", { name: "Usually down a rabbit hole." }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Notebook What I’m curious about" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await page.waitForTimeout(700);
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.mouse.click(box.x + 500, box.y + 420);
-  await expect(
-    page.getByRole("heading", { name: "A bit about me." }),
-  ).toBeVisible();
-});
-
-test("interactive mode can be exited on a phone", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Explore in 3D" }).click();
-  await expect(page.locator(".desk-stage")).toHaveAttribute(
-    "data-ready",
-    "true",
-    { timeout: 30000 },
-  );
-  await page.getByRole("button", { name: "Use still image" }).click();
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(page.locator(".desk-poster")).toBeVisible();
-  await page.getByRole("button", { name: "Explore in 3D" }).click();
-  await expect(page.locator(".desk-stage")).toHaveAttribute(
-    "data-ready",
-    "true",
-    { timeout: 30000 },
-  );
+  await canvas.click({ position: { x: 250, y: 140 } });
+  await expect(page).toHaveURL(/projects$/);
+  const links = await page
+    .getByText("Read case study", { exact: true })
+    .evaluateAll((nodes) => nodes.map((n) => n.href));
+  expect(links.length).toBe(5);
+  for (const href of links) {
+    await page.goto(href);
+    await expect(
+      page.getByRole("heading", { name: "Architecture" }),
+    ).toBeVisible();
+  }
 });

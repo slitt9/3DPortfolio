@@ -1,3 +1,6 @@
+import Research from "./pages/Research";
+import CaseStudy from "./pages/CaseStudy";
+import { projects } from "./data/projects";
 import { useEffect, useRef } from "react";
 import {
   BrowserRouter,
@@ -20,10 +23,32 @@ function RouteEffects() {
     const titles = {
       "/": "Software Developer",
       "/projects": "Selected Work",
+      "/research": "Notes & Research",
       "/about": "About",
       "/contact": "Contact",
     };
-    document.title = `${titles[pathname] || "Page not found"} — Sahil Litt`;
+    const project = projects.find((p) => pathname === "/projects/" + p.id);
+    document.title =
+      (project?.name || titles[pathname] || "Page not found") + " — Sahil Litt";
+    const description =
+      project?.summary ||
+      {
+        "/research":
+          "Open questions in cognition, AI, software and financial markets.",
+        "/about":
+          "Sahil Litt studies Cognitive Systems and Data Science at UBC in Vancouver.",
+        "/projects":
+          "Software case studies, implementation decisions and project outcomes.",
+        "/contact": "Contact Sahil Litt by email.",
+      }[pathname] ||
+      "Sahil Litt builds full-stack applications and automates business operations in Vancouver.";
+    for (const [key, value] of Object.entries({
+      title: document.title,
+      description,
+      url: location.origin + pathname,
+    }))
+      document.querySelector('meta[property="og:' + key + '"]').content = value;
+    document.querySelector('meta[name="description"]').content = description;
     if (previousPath.current !== pathname && !hash)
       document.getElementById("main-content")?.focus({ preventScroll: true });
     previousPath.current = pathname;
@@ -43,6 +68,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/research" element={<Research />} />
+          <Route path="/projects/:id" element={<CaseStudy />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route

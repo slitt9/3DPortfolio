@@ -3,12 +3,12 @@ export default function Navbar() {
   return (
     <header className="site-header container">
       <Link className="wordmark" to="/" aria-label="Sahil Litt home">
-        Sahil Litt<span aria-hidden="true">.</span>
+        Sahil Litt
       </Link>
       <nav aria-label="Main navigation">
         <NavLink to="/projects">Work</NavLink>
         <NavLink to="/about">About</NavLink>
-        <NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/research">Research</NavLink>
         <a
           className="resume-link"
           href="/sahil-litt-resume.pdf"

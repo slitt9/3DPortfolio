@@ -1,32 +1,18 @@
-import { Link } from "react-router-dom";
 export default function Footer() {
   return (
     <footer className="site-footer container">
-      <div className="footer-invitation">
-        <h2>Say hello.</h2>
-        <Link className="text-link" to="/contact">
-          Let’s talk
-        </Link>
+      <div>
+        <strong>Sahil Litt</strong>
+        <p>Software Developer · Vancouver, Canada</p>
       </div>
-      <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Sahil Litt</p>
-        <nav aria-label="Social links">
-          <a href="https://github.com/slitt9" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/in/sahil-litt"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-          </a>
-          <a href="mailto:sahillitt@hotmail.com">
-            Email
-          </a>
-        </nav>
-        <p>Vancouver, BC</p>
-      </div>
+      <nav className="links" aria-label="Contact and profiles">
+        <a href="mailto:sahillitt@hotmail.com">Email</a>
+        <a href="https://github.com/slitt9">GitHub</a>
+        <a href="https://www.linkedin.com/in/sahil-litt">LinkedIn</a>
+        <a href="/sahil-litt-resume.pdf" download>
+          Résumé
+        </a>
+      </nav>
     </footer>
   );
 }

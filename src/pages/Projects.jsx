@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+import { Flow } from "./CaseStudy";
+import { studies, featured } from "../data/studies";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { projects } from "../data/projects";
@@ -16,18 +19,13 @@ export default function Projects() {
   return (
     <div className="page container">
       <header className="page-heading">
-        <h1>
-          A few things
-          <br />
-          I’ve built.
-        </h1>
-        <p className="page-intro">
-          Web applications, real-time experiences, and the systems behind them.
-          A selection of personal, academic, and collaborative work.
-        </p>
+        <h1>Work</h1>
       </header>
       <div className="project-list">
-        {projects.map((project) => (
+        {[
+          ...featured.map((id) => projects.find((p) => p.id === id)),
+          ...projects.filter((p) => !studies[p.id]),
+        ].map((project) => (
           <article
             id={project.id}
             className={`project-entry ${project.image ? "" : "text-project"}`}
@@ -45,6 +43,11 @@ export default function Projects() {
                 <p className="project-meta">
                   {project.technologies.join(" / ")}
                 </p>
+              )}
+              {studies[project.id] && (
+                <Link className="text-link" to={"/projects/" + project.id}>
+                  Read case study
+                </Link>
               )}
               {(project.source || project.live) && (
                 <div className="project-actions">
@@ -79,6 +82,8 @@ export default function Projects() {
                 name={project.name}
                 tone={project.id === "game-of-liars" ? "blue" : "sage"}
               />
+            ) : project.id === "dispatch" ? (
+              <Flow id={project.id} />
             ) : (
               <aside className="project-contribution">
                 <h3>My contribution</h3>

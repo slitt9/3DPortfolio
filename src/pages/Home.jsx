@@ -1,96 +1,80 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import Desk from "../components/Desk";
 import { projects } from "../data/projects";
+import { studies, featured } from "../data/studies";
+import { Flow } from "./CaseStudy";
+import ProjectImage from "../components/ProjectImage";
 export default function Home() {
-  const [selected, setSelected] = useState("work");
-  const select = (id) => {
-    setSelected(id);
-    document.querySelector(".desk-index")?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "start",
-    });
-  };
   return (
-    <div className="desk-home">
-      <header className="desk-intro container">
+    <div className="container">
+      <section className="opening">
         <div>
-          <h1>Sahil Litt.</h1>
-          <p>Software developer. Curious individual.</p>
+          <h1>Sahil Litt</h1>
+          <p className="role">Software Developer · Cognitive Systems at UBC</p>
+          <p className="statement">
+            I build full-stack applications, automate business operations and
+            study how intelligent systems work.
+          </p>
+          <nav className="links" aria-label="Quick links">
+            <a href="#selected">Selected work</a>
+            <a href="/sahil-litt-resume.pdf">Résumé</a>
+            <a href="https://github.com/slitt9">GitHub</a>
+            <a href="https://www.linkedin.com/in/sahil-litt">LinkedIn</a>
+          </nav>
+          <small>Vancouver, Canada</small>
         </div>
-        <p>
-          I spend a lot of time building software and researching stocks. This
-          is a little space for both.
-          <span>Vancouver, BC · Cognitive Systems at UBC</span>
-        </p>
-      </header>
-      <Desk selected={selected} onSelect={select} />
-      <section
-        id="desk-detail"
-        className="desk-detail container"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {selected === "work" && (
-          <>
-            <div className="desk-detail-heading">
-              <h2>On the laptop</h2>
-              <Link className="text-link" to="/projects">
-                View selected work
-              </Link>
-            </div>
-            <div className="desk-projects">
-              {[projects[0], projects[1], projects[4]].map((p) => (
-                <Link key={p.id} to={`/projects#${p.id}`}>
-                  <h3>{p.name}</h3>
-                  <p>{p.summary}</p>
-                  <span>{p.category}</span>
+        <Desk />
+      </section>
+      <section id="selected" tabIndex={-1}>
+        <div className="work-title">
+          <h2>Selected work</h2>
+          <Link className="text-link" to="/projects">
+            All projects
+          </Link>
+        </div>
+        {featured.map((id, i) => {
+          const p = projects.find((item) => item.id === id),
+            s = studies[id];
+          return (
+            <article
+              key={id}
+              className={"feature " + (i < 2 ? "lead" : "compact")}
+            >
+              <div>
+                <h3>
+                  <Link to={"/projects/" + id}>{p.name}</Link>
+                </h3>
+                <p>{p.summary}</p>
+                <p>{p.detail || s.design}</p>
+                {p.outcome && <strong>{p.outcome}</strong>}
+                <Link className="text-link" to={"/projects/" + id}>
+                  Read case study<span className="sr-only"> for {p.name}</span>
                 </Link>
-              ))}
-            </div>
-          </>
-        )}
-        {selected === "markets" && (
-          <div className="desk-personal">
-            <h2>Usually down a rabbit hole.</h2>
-            <div>
-              <p>
-                Most of my free time goes into researching stocks and
-                investments. I’m interested in equity markets and data analysis,
-                and I like having something new to figure out.
-              </p>
-              <p>
-                That interest also shows up in what I build. InvestorRadar is a
-                project for exploring stock data and trends.
-              </p>
-              <Link className="text-link" to="/projects#investorradar">
-                Explore InvestorRadar
-              </Link>
-            </div>
-          </div>
-        )}
-        {selected === "about" && (
-          <div className="desk-personal">
-            <h2>A bit about me.</h2>
-            <div>
-              <p>
-                I’m Sahil, a curious individual studying Cognitive Systems at
-                UBC, with a minor in Data Science. I build across the stack,
-                from multiplayer games to development tools.
-              </p>
-              <p>
-                I’m based in Vancouver. Most recently, I worked on development
-                environments, Python automation, and CiviCRM extensions at
-                Vancouver Community Network.
-              </p>
-              <Link className="text-link" to="/about">
-                More about me
-              </Link>
-            </div>
-          </div>
-        )}
+              </div>
+              {p.image ? (
+                <Link to={"/projects/" + id} aria-label={"Open " + p.name}>
+                  <ProjectImage name={p.name} src={p.image} />
+                </Link>
+              ) : (
+                <Flow id={id} />
+              )}
+            </article>
+          );
+        })}
+      </section>
+      <section className="experience-line">
+        <h2>Experience</h2>
+        <div>
+          <h3>Software Developer · Vancouver Community Network</h3>
+          <small>May – August 2026</small>
+          <p>
+            I automated CiviCRM setup and data seeding with Python and built a
+            reproducible Docker environment for the team.
+          </p>
+          <Link className="text-link" to="/about">
+            Experience and education
+          </Link>
+        </div>
       </section>
     </div>
   );

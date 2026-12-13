@@ -7,6 +7,15 @@ import sikhya from "../assets/images/sikhyapunjab.png";
 import caloriemate from "../assets/images/caloriemate.png";
 export const projects = [
   {
+    id: "dispatch",
+    name: "Dispatch & Fleet Management Platform",
+    category: "Logistics · Workflow design",
+    summary:
+      "A trucking operations platform design connecting dispatch, fleet records and document processing.",
+    detail:
+      "I mapped how booking emails and scanned documents become proposed shipment updates, with dispatcher approval before any record changes.",
+  },
+  {
     id: "game-of-liars",
     name: "Game of Liars",
     category: "Real-time multiplayer",
@@ -16,7 +25,15 @@ export const projects = [
     detail:
       "Built the lobby and session system, JWT authentication, and Gemini-powered question generation and answer validation. Timeouts and fallbacks keep sessions responsive.",
     outcome: "125+ unique visitors and 150+ games played in its first month.",
-    technologies: ["Node.js", "Express", "Socket.IO", "MongoDB", "Gemini API"],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "MongoDB",
+      "Gemini API",
+    ],
     source: "https://github.com/Vanier-Solutions/GameOfLiars",
   },
   {
