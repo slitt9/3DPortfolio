@@ -39,7 +39,7 @@ Configure `VITE_APP_EMAILJS_PUBLIC_KEY`, `VITE_APP_EMAILJS_SERVICE_ID`, and `VIT
 
 The desk loads automatically on all screen sizes. Horizontal dragging changes the camera with no inertia or autoplay. The laptop, notebook and note navigate to Work, Research and About. Keyboard links and the still fallback expose those destinations independently of WebGL. Reduced motion preserves direct manipulation.
 
-Case study content lives in src/data/studies.js. The Research page accepts dated journal entries and shows open questions separately.
+Project descriptions and display order live in src/data/projects.js. The Research page accepts dated journal entries and shows open questions separately.
 
 ## Deployment
 Vercel builds from GitHub main.

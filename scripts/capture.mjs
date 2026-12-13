@@ -15,7 +15,6 @@ for (const [device, width, height] of [
     "/",
     "/projects",
     "/research",
-    "/projects/game-of-liars",
     "/about",
     "/contact",
   ]) {
@@ -54,6 +53,6 @@ await page.screenshot({
   path: "artifacts/phone-large-text.png",
   fullPage: true,
 });
-console.log(JSON.stringify({ runtimeErrors: errors, screenshots: 13 }));
+console.log(JSON.stringify({ runtimeErrors: errors, screenshots: 11 }));
 await browser.close();
 if (errors.length) process.exitCode = 1;

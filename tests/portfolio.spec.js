@@ -31,7 +31,7 @@ test("all pages fit phone and enlarged text widths", async ({ page }) => {
     "/about",
     "/contact",
     "/research",
-    "/projects/dispatch",
+    "/projects/souvenote",
     "/projects/game-of-liars",
     "/missing-page",
   ]) {
@@ -218,14 +218,23 @@ test("desk and editorial project routes", async ({ page }) => {
   );
   await canvas.click({ position: { x: 250, y: 140 } });
   await expect(page).toHaveURL(/projects$/);
-  const links = await page
-    .getByText("Read case study", { exact: true })
-    .evaluateAll((nodes) => nodes.map((n) => n.href));
-  expect(links.length).toBe(5);
-  for (const href of links) {
-    await page.goto(href);
+  for (const route of ["/projects", "/"]) {
+    await page.goto(route);
+    const rows = page.locator("main article");
+    await expect(rows.nth(0).getByRole("heading").first()).toHaveText(
+      "GoodCode",
+    );
+    await expect(rows.nth(1).getByRole("heading").first()).toHaveText(
+      "Souvenote",
+    );
     await expect(
-      page.getByRole("heading", { name: "Architecture" }),
-    ).toBeVisible();
+      rows.nth(1).getByRole("link", { name: "Visit Souvenote" }),
+    ).toHaveAttribute("href", "https://souvenote.com/");
+    await expect(rows.nth(1)).toContainText("AWS Cognito");
+    await expect(page.locator("main")).not.toContainText(
+      /Dispatch|Read case study/i,
+    );
   }
+  await page.goto("/projects/souvenote");
+  await expect(page.locator("#souvenote")).toBeFocused();
 });

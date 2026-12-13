@@ -9,16 +9,15 @@ export default function About() {
             the University of British Columbia, with a minor in Data Science.
           </p>
           <p>
-            Computational cognition gives me a way to think about what people
-            know when they make a decision. That matters in software. When an AI
-            system suggests a change to a booking, what evidence does a
-            dispatcher need before accepting it?
+            Studying computational cognition shapes how I design software. I’m
+            interested in how people evaluate AI-generated results, recognize
+            uncertainty and decide when to verify an answer.
           </p>
           <p>
-            My interest in entrepreneurship comes from questions like that. I
-            look at how a business handles everyday work and where automation
-            would help. Outside of software, I spend much of my time researching
-            stocks, analyzing company data and following equity markets.
+            I’m also interested in entrepreneurship and how businesses use
+            software to automate repetitive work. Outside of software, I spend
+            much of my time researching stocks, analyzing company data and
+            following equity markets.
           </p>
           <a
             className="text-link"

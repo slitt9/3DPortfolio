@@ -19,8 +19,7 @@ const subjects = [
   ],
   [
     "Business automation",
-    "When should a dispatcher have to verify a proposed change?",
-    "dispatch",
+    "Which steps in a workflow benefit from automation, and where does human judgment matter most?",
   ],
   [
     "Equity markets",
@@ -57,14 +56,7 @@ export default function Research() {
           <div>
             <p>{question}</p>
             {id && (
-              <Link
-                className="text-link"
-                to={
-                  id === "investorradar"
-                    ? "/projects#investorradar"
-                    : "/projects/" + id
-                }
-              >
+              <Link className="text-link" to={"/projects#" + id}>
                 Related project · {projects.find((p) => p.id === id).name}
               </Link>
             )}

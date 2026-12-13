@@ -1,5 +1,5 @@
 import Research from "./pages/Research";
-import CaseStudy from "./pages/CaseStudy";
+import { Navigate } from "react-router-dom";
 import { projects } from "./data/projects";
 import { useEffect, useRef } from "react";
 import {
@@ -38,7 +38,7 @@ function RouteEffects() {
         "/about":
           "Sahil Litt studies Cognitive Systems and Data Science at UBC in Vancouver.",
         "/projects":
-          "Software case studies, implementation decisions and project outcomes.",
+          "Software projects, technical contributions and implementation details.",
         "/contact": "Contact Sahil Litt by email.",
       }[pathname] ||
       "Sahil Litt builds full-stack applications and automates business operations in Vancouver.";
@@ -69,7 +69,13 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/research" element={<Research />} />
-          <Route path="/projects/:id" element={<CaseStudy />} />
+          {projects.map((p) => (
+            <Route
+              key={p.id}
+              path={"/projects/" + p.id}
+              element={<Navigate replace to={"/projects#" + p.id} />}
+            />
+          ))}
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route

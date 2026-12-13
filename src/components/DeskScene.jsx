@@ -4,6 +4,7 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import { CanvasTexture, SRGBColorSpace, PMREMGenerator } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { featured } from "../data/projects";
 import PropTypes from "prop-types";
 
 function usePaper(draw, width = 1024, height = 768) {
@@ -29,7 +30,7 @@ const screenDrawing = (c, w, h) => {
   c.fillStyle = "#f5f2e6";
   c.font = "500 62px sans-serif";
   c.fillText("Selected work", 60, 170);
-  ["Game of Liars", "Dispatch & Fleet", "Sikhya Punjab"].forEach((name, i) => {
+  featured.slice(0, 3).forEach(({ name, category }, i) => {
     const y = 285 + i * 130;
     c.strokeStyle = "#44605a";
     c.beginPath();
@@ -41,11 +42,7 @@ const screenDrawing = (c, w, h) => {
     c.fillText(name, 60, y + 10);
     c.fillStyle = "#a5b7ac";
     c.font = "22px sans-serif";
-    c.fillText(
-      ["Real-time multiplayer", "Business automation", "Punjabi literacy"][i],
-      60,
-      y + 49,
-    );
+    c.fillText(category, 60, y + 49);
   });
   c.fillStyle = "#c6db8c";
   c.font = "24px sans-serif";

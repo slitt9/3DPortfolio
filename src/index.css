@@ -818,7 +818,6 @@ small {
 }
 .feature,
 .experience-line,
-.study section,
 .journal-row {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr);
@@ -830,7 +829,7 @@ small {
 .feature:first-of-type {
   padding-top: 22px;
 }
-.feature h3 {
+.feature > div > h3 {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   letter-spacing: -0.035em;
   line-height: 1.14;
@@ -866,31 +865,7 @@ small {
 .project-image img {
   box-shadow: 0 6px 14px #15271a18;
 }
-.flow {
-  padding: 22px 9%;
-  margin: 0;
-  background: #e5eae0;
-  color: #224d38;
-  list-style: none;
-  counter-reset: step;
-}
-.flow li {
-  counter-increment: step;
-  padding: 14px 0;
-  border-bottom: 1px solid #bac7b8;
-  font-weight: 600;
-}
-.flow li:last-child {
-  border: 0;
-}
-.flow li:before {
-  content: counter(step, decimal-leading-zero);
-  font-size: 0.78rem;
-  margin-right: 20px;
-  font-variant-numeric: tabular-nums;
-}
 .experience-line,
-.study section,
 .journal-row {
   align-items: start;
   border-bottom: 0;
@@ -911,16 +886,6 @@ small {
 .about-intro {
   margin-left: 0;
 }
-.study {
-  max-width: 930px;
-}
-.study h1 {
-  margin: 16px 0;
-}
-.study .project-image {
-  margin-bottom: 40px;
-}
-.study section,
 .journal-row {
   border-top: 1px solid var(--line);
   padding: 30px 0;
@@ -956,7 +921,6 @@ small {
   .opening,
   .feature,
   .experience-line,
-  .study section,
   .journal-row {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1031,7 +995,7 @@ small {
 .contact-layout:not(:has(form)) {
   grid-template-columns: 1fr;
 }
-.flow li,
+.project-contribution li,
 .links a,
 .journal-row a,
 .role,
@@ -1043,4 +1007,17 @@ small {
 }
 .desk-stage:focus-within {
   outline: 2px solid var(--accent);
+}
+
+.project-contribution ul {
+  margin-bottom: 0;
+}
+.project-contribution li:last-child {
+  margin-bottom: 0;
+}
+.feature .project-actions {
+  margin-top: 6px;
+}
+.feature .project-actions a {
+  margin-top: 0;
 }

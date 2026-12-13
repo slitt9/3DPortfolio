@@ -7,13 +7,36 @@ import sikhya from "../assets/images/sikhyapunjab.png";
 import caloriemate from "../assets/images/caloriemate.png";
 export const projects = [
   {
-    id: "dispatch",
-    name: "Dispatch & Fleet Management Platform",
-    category: "Logistics · Workflow design",
-    summary:
-      "A trucking operations platform design connecting dispatch, fleet records and document processing.",
+    id: "goodcode",
+    name: "GoodCode",
+    category: "Developer tooling",
+    image: goodcode,
+    summary: "A GitHub App that posts automated code reviews on pull requests.",
     detail:
-      "I mapped how booking emails and scanned documents become proposed shipment updates, with dispatcher approval before any record changes.",
+      "A FastAPI webhook verifies GitHub signatures and routes changed files to Python or JavaScript analyzers. The Python analyzer parses Ruff’s JSON output and Black’s formatting diffs. The reporting layer groups findings by severity and posts a single summary comment.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Ruff",
+      "Black",
+      "Gemini API",
+      "GitHub Apps",
+    ],
+    source: "https://github.com/apps/goodcodeapp",
+    sourceLabel: "GitHub App",
+  },
+  {
+    id: "souvenote",
+    name: "Souvenote",
+    category: "Full-stack development · RiipenUp",
+    summary:
+      "Digital greeting cards with a Next.js editor and a NestJS backend.",
+    live: "https://souvenote.com/",
+    contributions: [
+      "Integrated AWS Cognito and OAuth for user authentication.",
+      "Built NestJS API endpoints for creating and delivering cards.",
+      "Designed PostgreSQL schemas and wrote database migrations.",
+    ],
   },
   {
     id: "game-of-liars",
@@ -21,9 +44,9 @@ export const projects = [
     category: "Real-time multiplayer",
     image: gol,
     summary:
-      "A multiplayer trivia game that brings people together, with AI-generated questions and live game sessions.",
+      "Real-time multiplayer trivia built with React, TypeScript, Socket.IO and MongoDB.",
     detail:
-      "Built the lobby and session system, JWT authentication, and Gemini-powered question generation and answer validation. Timeouts and fallbacks keep sessions responsive.",
+      "I built the lobby and session logic. The server verifies each player’s JWT and lobby membership before joining a Socket.IO room. A per-player timer delays removal after a disconnect, and rejoining clears the timer. Gemini requests use timeouts and fallbacks for question generation and answer validation.",
     outcome: "125+ unique visitors and 150+ games played in its first month.",
     technologies: [
       "React",
@@ -37,21 +60,17 @@ export const projects = [
     source: "https://github.com/Vanier-Solutions/GameOfLiars",
   },
   {
-    id: "souvenote",
-    name: "Souvenote",
-    category: "Full-stack development · RiipenUp",
+    id: "sikhya-punjab",
+    name: "Sikhya Punjab",
+    category: "Language learning",
+    image: sikhya,
     summary:
-      "A mobile-friendly platform for creating and sending digital greeting cards.",
+      "A React app for practicing Punjabi reading, listening and pronunciation.",
     detail:
-      "Developed card creation and delivery APIs, integrated AWS Cognito and OAuth authentication, and structured PostgreSQL schemas, migrations, and service layers.",
-    technologies: [
-      "Next.js",
-      "NestJS",
-      "PostgreSQL",
-      "AWS Cognito",
-      "Zustand",
-      "Tailwind CSS",
-    ],
+      "The speaking exercise captures microphone input with MediaRecorder and uses a Web Audio AnalyserNode to render a live waveform. The browser creates a local URL for each recorded audio blob so learners can replay it alongside the reference pronunciation.",
+    technologies: ["React", "Vite", "styled-components"],
+    source: "https://github.com/randeepsidhu1/SikhyaPunjab",
+    live: "https://sikhyapunjab.vercel.app",
   },
   {
     id: "smart-parking",
@@ -64,17 +83,6 @@ export const projects = [
       "Designed a normalized Oracle database with 16+ tables, foreign keys, and constraints. Implemented CRUD workflows and advanced SQL queries for analytics and reporting.",
     technologies: ["React", "Node.js", "Express", "Oracle", "SQL"],
     source: "https://github.com/slitt9/Smart-Parking-Management-System",
-  },
-  {
-    id: "goodcode",
-    name: "GoodCode",
-    category: "Developer tooling",
-    image: goodcode,
-    summary:
-      "A GitHub App that reviews pull requests with Ruff, Black, and Gemini to surface security risks, style issues, and technical debt before merge.",
-    technologies: ["Ruff", "Black", "Gemini API", "GitHub"],
-    source: "https://github.com/apps/goodcodeapp",
-    sourceLabel: "GitHub App",
   },
   {
     id: "investorradar",
@@ -96,17 +104,6 @@ export const projects = [
     live: "https://crazygames.com/game/snowball-skirmish",
   },
   {
-    id: "sikhya-punjab",
-    name: "Sikhya Punjab",
-    category: "Language learning",
-    image: sikhya,
-    summary:
-      "An educational web app for Punjabi language and culture, with speaking, reading, and listening lessons, games, and historical content.",
-    technologies: ["React", "Vite", "styled-components"],
-    source: "https://github.com/randeepsidhu1/SikhyaPunjab",
-    live: "https://sikhyapunjab.vercel.app",
-  },
-  {
     id: "caloriemate",
     name: "CalorieMate",
     category: "Personal health tool",
@@ -116,3 +113,4 @@ export const projects = [
     source: "https://github.com/slitt9/CalorieMate",
   },
 ];
+export const featured = projects.slice(0, 4);
